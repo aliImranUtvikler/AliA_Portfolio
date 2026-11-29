@@ -1,71 +1,66 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, ChevronDown, Terminal } from 'lucide-react';
+import { ChevronDown, Play } from 'lucide-react';
 import { VLOG_EPISODES, VlogEpisode } from '../data/siteData';
-import { SectionHeader, SpotlightCard } from './BlueprintHelpers';
+import { SectionHeader } from './BlueprintHelpers';
 
 export const VlogSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
   return (
-    <section id="vlog" className="relative py-8 sm:py-10 px-4 sm:px-8 border-b border-gridLine">
+    <section id="vlog" className="scroll-mt-20 py-10 sm:py-14">
       <SectionHeader
-        title="Fra maskinrommet."
-        subtitle="Korte gjennomganger og 3-stegs oppskrifter fra mine faktiske arbeidsflyter."
+        eyebrow="FRA MASKINROMMET"
+        title="Oppskrifter & arbeidsflyter"
+        subtitle="Korte gjennomganger og 3-stegs oppskrifter fra mine faktiske produksjoner."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+      <div className="divide-y divide-[#E6DFD3] border-y border-[#E6DFD3] sm:border-0 sm:divide-y-0 sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
         {VLOG_EPISODES.map((ep: VlogEpisode) => {
           const isExpanded = expandedId === ep.id;
           return (
-            <SpotlightCard
+            <article
               key={ep.id}
-              className="border border-gridLine bg-obsidian/90 flex flex-col justify-between"
+              className="py-6 sm:p-4 bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#E6DFD3] sm:rounded-3xl sm:shadow-soft-card flex flex-col justify-between"
             >
               <div>
-                <div className="relative aspect-video overflow-hidden border-b border-gridLine bg-surface group">
+                <div className="relative aspect-video rounded-2xl overflow-hidden bg-[#F2EDE4]">
                   <img
                     src={ep.thumbnail}
                     alt={ep.title}
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 opacity-85"
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent" />
-
-                  <div className="absolute top-3 right-3 font-mono text-[10px]">
-                    <span className="px-2 py-0.5 bg-copper text-black font-bold">
+                  <div className="absolute top-3 right-3">
+                    <span className="inline-flex items-center bg-[#FFFDF9]/90 text-[#26221E] border border-[#E6DFD3] rounded-full px-2.5 py-0.5 text-xs font-medium tabular-nums">
                       {ep.duration}
                     </span>
                   </div>
-
-                  {/* Animated Play Ring */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="relative flex items-center justify-center">
-                      <span className="absolute h-14 w-14 rounded-full bg-copper/40 animate-radar" />
-                      <div className="relative h-12 w-12 rounded-full bg-copper text-black flex items-center justify-center shadow-[0_0_25px_rgba(249,115,22,0.7)] group-hover:scale-110 transition-transform">
-                        <Play className="w-5 h-5 fill-current ml-0.5" />
-                      </div>
-                    </div>
+                  <div className="absolute bottom-3 left-3">
+                    <span
+                      aria-hidden="true"
+                      className="h-9 w-9 rounded-full bg-[#FFFDF9]/90 border border-[#E6DFD3] text-[#26221E] flex items-center justify-center"
+                    >
+                      <Play className="w-4 h-4 fill-current ml-0.5" />
+                    </span>
                   </div>
                 </div>
 
-                <div className="p-6 pb-4">
-                  <h3 className="font-display text-lg font-bold text-white leading-snug">
-                    {ep.title}
-                  </h3>
-                </div>
+                <h3 className="font-serif text-lg font-medium text-[#26221E] leading-snug mt-4">
+                  {ep.title}
+                </h3>
               </div>
 
-              <div className="px-6 pb-6">
+              <div>
                 <button
+                  type="button"
+                  aria-expanded={isExpanded}
                   onClick={() => setExpandedId(isExpanded ? null : ep.id)}
-                  className="w-full flex items-center justify-between border border-gridLine hover:border-copper/60 bg-surface px-3.5 py-2.5 font-mono text-[11px] text-zinc-300 transition-colors"
+                  className="w-full flex items-center justify-between bg-[#F2EDE4] hover:bg-[#EAE3D7] text-[#26221E] rounded-xl px-3.5 py-2.5 text-xs font-semibold mt-4 transition-colors min-h-[40px]"
                 >
-                  <span className="flex items-center gap-2">
-                    <Terminal className="w-3.5 h-3.5 text-copper" />
-                    <span>{isExpanded ? 'SKJUL OPPSKRIFT' : 'SE 3-STEGS OPPSKRIFT'}</span>
-                  </span>
+                  <span>{isExpanded ? 'Skjul oppskrift' : 'Se 3-stegs oppskrift'}</span>
                   <ChevronDown
-                    className={`w-4 h-4 text-copper transition-transform ${
+                    className={`w-4 h-4 text-[#5C544B] transition-transform ${
                       isExpanded ? 'rotate-180' : ''
                     }`}
                   />
@@ -77,13 +72,16 @@ export const VlogSection: React.FC = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
-                      <div className="mt-2 border border-copper/30 bg-copper/5 p-3 space-y-1.5">
+                      <div className="mt-2 rounded-2xl border border-[#E6DFD3] bg-[#FAF7F2] sm:bg-[#FAF7F2] p-3.5 space-y-2">
                         {ep.recipeSteps.map((step, idx) => (
-                          <div key={idx} className="text-xs text-zinc-200 flex items-start gap-2">
-                            <span className="font-mono text-copper font-bold">0{idx + 1}.</span>
-                            <span>{step}</span>
+                          <div key={idx} className="text-xs text-[#26221E] leading-relaxed flex items-start gap-2.5">
+                            <span className="font-semibold text-[#4E6E58] tabular-nums shrink-0">
+                              0{idx + 1}.
+                            </span>
+                            <span className="text-[#5C544B]">{step}</span>
                           </div>
                         ))}
                       </div>
@@ -91,7 +89,7 @@ export const VlogSection: React.FC = () => {
                   )}
                 </AnimatePresence>
               </div>
-            </SpotlightCard>
+            </article>
           );
         })}
       </div>

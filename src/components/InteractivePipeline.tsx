@@ -1,37 +1,45 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cpu, Zap, CheckCircle2, Layers, ArrowRight } from 'lucide-react';
 import { SectionHeader } from './BlueprintHelpers';
 
 const VISUAL_FLOWS = [
   {
-    id: 'møbler',
+    id: 'mobler',
     tab: 'Produktfilm',
     inputTitle: 'Lagerbilde + Pinterest',
+    inputDesc: 'Enkle mobilbilder av produktet kombinert med ønsket interiørreferanse.',
     inputSub: 'Råbilder sendt på DM',
     engineTitle: 'Visuell KI-Motor',
+    engineDesc: 'Produktlåsing, miljø-integrasjon og filmatisk lys og kamerabevegelse.',
     engineSub: 'Kling · Nano Banana · CapCut',
     outputTitle: 'Ferdig Reklamefilm',
+    outputDesc: 'Klart til publisering for nettbutikk, annonser og sosiale medier.',
     saving: '85% raskere levering',
   },
   {
     id: 'instruksjon',
     tab: 'Instruksjonsfilm',
     inputTitle: 'Bruksanvisning / PDF',
+    inputDesc: 'Teknisk dokumentasjon og produktbilder gjort om til visuell plan.',
     inputSub: 'Teknisk dokumentasjon',
     engineTitle: 'Syntetisk Produksjon',
+    engineDesc: 'Nordisk miljøbygging, steg-for-steg animasjon og naturlig norsk tale.',
     engineSub: 'Visuell KI · Kling · ElevenLabs',
     outputTitle: 'Pedagogisk Demo-Film',
+    outputDesc: 'Tydelig kundeopplæring som kan skaleres til flere språk på minutter.',
     saving: '75% lavere kostnad',
   },
   {
     id: 'artist',
     tab: 'Virtuell Brand',
     inputTitle: 'Låst Karakter-Profil',
+    inputDesc: 'Faste parametere for ansikt, stil, tone og gjenkjennelig uttrykk.',
     inputSub: 'Fast visuell identitet',
     engineTitle: 'Skalerbar Innholdsmotor',
+    engineDesc: 'Konsistent karakter-kontinuitet synkronisert med musikk og klipp.',
     engineSub: 'Prompt-DNA · Kling · Suno',
     outputTitle: '22M+ Organiske Visninger',
+    outputDesc: 'Kontinuerlig publisering som bygger følgere og kommersiell rekkevidde.',
     saving: '100% skalerbart',
   },
 ];
@@ -41,22 +49,25 @@ export const InteractivePipeline: React.FC = () => {
   const current = VISUAL_FLOWS[activeIdx];
 
   return (
-    <section id="pipeline" className="relative py-8 sm:py-10 px-4 sm:px-8 border-b border-gridLine">
+    <section id="pipeline" className="scroll-mt-20 py-10 sm:py-14">
       <SectionHeader
-        title="Slik fungerer KI-pipelinen."
+        eyebrow="METODE"
+        title="Slik fungerer KI-pipelinen"
         subtitle="Fra råmateriale til ferdig leveranse i tre faste steg."
         action={
-          <div className="inline-flex p-1 border border-gridLine bg-surface/90 self-start md:self-auto">
+          <div className="flex flex-wrap items-center gap-1.5">
             {VISUAL_FLOWS.map((item, idx) => {
               const isActive = idx === activeIdx;
               return (
                 <button
                   key={item.id}
+                  type="button"
+                  aria-pressed={isActive}
                   onClick={() => setActiveIdx(idx)}
-                  className={`relative px-4 py-2 font-mono text-xs transition-all ${
+                  className={`rounded-full px-4 py-2 text-xs sm:text-sm min-h-[38px] transition-colors ${
                     isActive
-                      ? 'bg-copper text-black font-bold'
-                      : 'text-zinc-400 hover:text-white'
+                      ? 'bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9] font-semibold'
+                      : 'bg-[#F2EDE4] text-[#5C544B] hover:bg-[#EAE3D7] border border-transparent font-medium'
                   }`}
                 >
                   {item.tab}
@@ -67,143 +78,72 @@ export const InteractivePipeline: React.FC = () => {
         }
       />
 
-      {/* 100% Symmetrical 3-Column Pipeline */}
       <AnimatePresence mode="wait">
         <motion.div
           key={current.id}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.22 }}
-          className="relative"
+          transition={{ duration: 0.2 }}
+          className="divide-y divide-[#E6DFD3] border-y border-[#E6DFD3] sm:border-0 sm:divide-y-0 sm:grid sm:grid-cols-3 sm:gap-5"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-11 items-center gap-0">
-            {/* ==================== STEG 1: INPUT ==================== */}
-            <div className="lg:col-span-3 border border-gridLine bg-obsidian/95 p-7 sm:p-8 grid grid-rows-[24px_56px_36px] items-center justify-items-center text-center">
-              <div className="inline-flex items-center gap-1.5 font-mono text-xs text-copper uppercase">
-                <Layers className="w-3.5 h-3.5" />
-                <span>STEG 1 · INPUT</span>
+          {/* Steg 1: Input */}
+          <div className="py-5 bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#E6DFD3] sm:rounded-3xl sm:p-6 sm:shadow-soft-card flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4E6E58]">
+                Steg 1 · Input
               </div>
-
-              <div className="font-display text-xl sm:text-2xl font-bold text-white flex items-center justify-center">
+              <h3 className="font-serif text-xl font-medium text-[#26221E] mt-1.5">
                 {current.inputTitle}
-              </div>
-
-              <div className="px-3.5 py-1.5 border border-gridLine bg-surface font-mono text-xs text-zinc-300 inline-flex items-center">
+              </h3>
+              <p className="text-sm text-[#5C544B] mt-2 leading-relaxed">
+                {current.inputDesc}
+              </p>
+            </div>
+            <div className="mt-4">
+              <span className="inline-flex items-center rounded-full bg-[#F2EDE4] text-[#665D53] px-3 py-1 text-xs font-medium">
                 {current.inputSub}
+              </span>
+            </div>
+          </div>
+
+          {/* Steg 2: AI Ali Motor */}
+          <div className="py-5 bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#C9DEC9] sm:rounded-3xl sm:p-6 sm:shadow-soft-card flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4E6E58]">
+                Steg 2 · AI Ali Motor
               </div>
-            </div>
-
-            {/* ==================== CONNECTOR 1 -> 2 ==================== */}
-            <div className="hidden lg:flex lg:col-span-1 items-center justify-center">
-              <svg className="w-full h-12 overflow-visible" viewBox="0 0 100 40">
-                <line
-                  x1="0"
-                  y1="20"
-                  x2="100"
-                  y2="20"
-                  stroke="rgba(249,115,22,0.3)"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 4"
-                />
-                <circle cx="0" cy="20" r="3" fill="#F97316" />
-                <circle cx="100" cy="20" r="3" fill="#F97316" />
-                <circle r="4.5" fill="#F97316">
-                  <animateMotion dur="1.4s" repeatCount="indefinite" path="M 0 20 L 100 20" />
-                </circle>
-              </svg>
-            </div>
-
-            <div className="flex lg:hidden justify-center py-1">
-              <svg className="w-8 h-10 overflow-visible" viewBox="0 0 32 40">
-                <line
-                  x1="16"
-                  y1="0"
-                  x2="16"
-                  y2="40"
-                  stroke="rgba(249,115,22,0.35)"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 4"
-                />
-                <circle r="4" fill="#F97316">
-                  <animateMotion dur="1.1s" repeatCount="indefinite" path="M 16 0 L 16 40" />
-                </circle>
-              </svg>
-            </div>
-
-            {/* ==================== STEG 2: AI ALI MOTOR ==================== */}
-            <div className="lg:col-span-3 border border-copper bg-obsidian/95 p-7 sm:p-8 grid grid-rows-[24px_56px_36px] items-center justify-items-center text-center relative shadow-[0_0_45px_-12px_rgba(249,115,22,0.35)]">
-              <div className="inline-flex items-center gap-2 font-mono text-xs font-bold text-copper uppercase">
-                <span className="relative flex h-2.5 w-2.5 items-center justify-center">
-                  <span className="absolute inline-flex h-full w-full rounded-full bg-copper animate-radar" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-copper" />
-                </span>
-                <span>STEG 2 · AI ALI MOTOR</span>
-                <Cpu className="w-3.5 h-3.5 text-copper animate-spin" style={{ animationDuration: '6s' }} />
-              </div>
-
-              <div className="font-display text-xl sm:text-2xl font-bold text-white flex items-center justify-center">
+              <h3 className="font-serif text-xl font-medium text-[#26221E] mt-1.5">
                 {current.engineTitle}
-              </div>
-
-              <div className="px-3.5 py-1.5 border border-copper/40 bg-copper/10 font-mono text-xs text-white inline-flex items-center gap-1.5 whitespace-nowrap">
-                <Zap className="w-3 h-3 text-copper shrink-0" />
-                <span>{current.engineSub}</span>
-              </div>
+              </h3>
+              <p className="text-sm text-[#5C544B] mt-2 leading-relaxed">
+                {current.engineDesc}
+              </p>
             </div>
-
-            {/* ==================== CONNECTOR 2 -> 3 ==================== */}
-            <div className="hidden lg:flex lg:col-span-1 items-center justify-center">
-              <svg className="w-full h-12 overflow-visible" viewBox="0 0 100 40">
-                <line
-                  x1="0"
-                  y1="20"
-                  x2="100"
-                  y2="20"
-                  stroke="rgba(249,115,22,0.3)"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 4"
-                />
-                <circle cx="0" cy="20" r="3" fill="#F97316" />
-                <circle cx="100" cy="20" r="3" fill="#F97316" />
-                <circle r="4.5" fill="#F97316">
-                  <animateMotion dur="1.4s" begin="0.35s" repeatCount="indefinite" path="M 0 20 L 100 20" />
-                </circle>
-              </svg>
+            <div className="mt-4">
+              <span className="inline-flex items-center rounded-full bg-[#F2EDE4] text-[#665D53] px-3 py-1 text-xs font-medium">
+                {current.engineSub}
+              </span>
             </div>
+          </div>
 
-            <div className="flex lg:hidden justify-center py-1">
-              <svg className="w-8 h-10 overflow-visible" viewBox="0 0 32 40">
-                <line
-                  x1="16"
-                  y1="0"
-                  x2="16"
-                  y2="40"
-                  stroke="rgba(249,115,22,0.35)"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 4"
-                />
-                <circle r="4" fill="#F97316">
-                  <animateMotion dur="1.1s" begin="0.35s" repeatCount="indefinite" path="M 16 0 L 16 40" />
-                </circle>
-              </svg>
-            </div>
-
-            {/* ==================== STEG 3: RESULTAT ==================== */}
-            <div className="lg:col-span-3 border border-gridLine bg-obsidian/95 p-7 sm:p-8 grid grid-rows-[24px_56px_36px] items-center justify-items-center text-center">
-              <div className="inline-flex items-center gap-1.5 font-mono text-xs text-copper uppercase">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>STEG 3 · RESULTAT</span>
+          {/* Steg 3: Resultat */}
+          <div className="py-5 bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#E6DFD3] sm:rounded-3xl sm:p-6 sm:shadow-soft-card flex flex-col justify-between">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4E6E58]">
+                Steg 3 · Resultat
               </div>
-
-              <div className="font-display text-xl sm:text-2xl font-bold text-white flex items-center justify-center">
+              <h3 className="font-serif text-xl font-medium text-[#26221E] mt-1.5">
                 {current.outputTitle}
-              </div>
-
-              <div className="px-3.5 py-1.5 bg-copper text-black font-mono text-xs font-bold inline-flex items-center gap-1">
-                <span>{current.saving}</span>
-                <ArrowRight className="w-3 h-3" />
-              </div>
+              </h3>
+              <p className="text-sm text-[#5C544B] mt-2 leading-relaxed">
+                {current.outputDesc}
+              </p>
+            </div>
+            <div className="mt-4">
+              <span className="inline-flex items-center rounded-full bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9] px-3 py-1 text-xs font-semibold tabular-nums">
+                {current.saving}
+              </span>
             </div>
           </div>
         </motion.div>

@@ -456,3 +456,31 @@ export const VLOG_EPISODES: VlogEpisode[] = [
 ];
 
 export const FAQ_ITEMS = [];
+
+export interface LabProject {
+  id: string;
+  title: string;
+  oneLiner: string;
+  category: string;
+  year: string;
+  liveUrl: string;
+}
+
+export const LAB_PROJECTS: LabProject[] = [
+  {
+    id: 'vee-matplan',
+    title: 'Vee — Matplan Pluss',
+    oneLiner: 'KI-drevet ukesmeny og smart handleliste bygget på ukens faktiske dagligvaretilbud.',
+    category: 'Webapp · KI',
+    year: '2026',
+    liveUrl: 'https://aiali.no/matplanpluss',
+  },
+  {
+    id: 'halloween',
+    title: 'Halloween',
+    oneLiner: 'Interaktiv sesong- og lydopplevelse med 20+ lydeffekter rett i nettleseren.',
+    category: 'Interaktiv demo',
+    year: '2026',
+    liveUrl: 'https://aiali.no/halloween',
+  },
+];

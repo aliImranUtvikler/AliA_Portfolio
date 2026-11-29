@@ -1,39 +1,22 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Play,
   Volume2,
   VolumeX,
-  Send,
-  Sparkles,
   ArrowRight,
   Menu,
   X,
   Mail,
   Zap,
+  Copy,
 } from 'lucide-react';
 import { PROJECTS, ProjectCase } from './data/siteData';
-import { NeuralGridCanvas } from './components/NeuralGridCanvas';
-import {
-  Crosshair,
-  AnimatedCounter,
-  SectionHeader,
-  SpotlightCard,
-} from './components/BlueprintHelpers';
+import { AnimatedCounter, SectionHeader } from './components/BlueprintHelpers';
+import { LabSection } from './components/LabSection';
 import { InteractivePipeline } from './components/InteractivePipeline';
 import { VlogSection } from './components/VlogSection';
 import { ProjectModal } from './components/ProjectModal';
-
-const MARQUEE_ITEMS = [
-  'KLING AI ASSETS',
-  '22M+ ORGANISKE VISNINGER',
-  'NANO BANANA PRO',
-  'KI-WORKSHOPS FOR BEDRIFTER',
-  'PRODUKTFILM FRA LAGERBILDER',
-  'ELEVENLABS VOICE',
-  '85% RASKERE PRODUKSJON',
-];
 
 const MINIMAL_SERVICES = [
   {
@@ -56,14 +39,32 @@ const MINIMAL_SERVICES = [
   },
 ];
 
+const PROJECT_CATEGORIES = [
+  { label: 'Alle', matchId: null },
+  { label: 'Møbler & Interiør', matchId: 'teakklinikken' },
+  { label: 'Instruksjonsfilm', matchId: 'revira-promo' },
+  { label: 'Virtuell Brand', matchId: 'real-karamel' },
+  { label: 'Mote & Produkt', matchId: 'reborn-rebel' },
+] as const;
+
+const NAV_LINKS = [
+  { href: '#showcase', label: 'Prosjekter' },
+  { href: '#lab', label: 'Lab' },
+  { href: '#pipeline', label: 'Metode' },
+  { href: '#tjenester', label: 'Tjenester' },
+  { href: '#vlog', label: 'Oppskrifter' },
+];
+
 export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectCase | null>(null);
   const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState('Alle');
   const [isHeroMuted, setIsHeroMuted] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [selectedServiceInquiry, setSelectedServiceInquiry] = useState('Reklame- & Produktfilm');
   const [companyName, setCompanyName] = useState('');
+  const [emailCopied, setEmailCopied] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -77,6 +78,12 @@ export function App() {
       }
     }
   }, []);
+
+  useEffect(() => {
+    if (!emailCopied) return;
+    const timer = window.setTimeout(() => setEmailCopied(false), 3200);
+    return () => window.clearTimeout(timer);
+  }, [emailCopied]);
 
   const openProject = (project: ProjectCase) => {
     setSelectedProject(project);
@@ -99,6 +106,11 @@ export function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText('imran.jobb@gmail.com').catch(() => {});
+    setEmailCopied(true);
+  };
+
   const buildMailtoLink = () => {
     const subject = encodeURIComponent(
       `KI-Prat via aiali.no: ${selectedServiceInquiry}${companyName ? ` (${companyName})` : ''}`
@@ -111,224 +123,231 @@ export function App() {
     return `mailto:imran.jobb@gmail.com?subject=${subject}&body=${body}`;
   };
 
+  const activeCategory = PROJECT_CATEGORIES.find((cat) => cat.label === selectedCategory);
+  const filteredProjects =
+    activeCategory && activeCategory.matchId
+      ? PROJECTS.filter((project) => project.id === activeCategory.matchId)
+      : PROJECTS;
+
   return (
-    <div className="min-h-screen bg-obsidian text-zinc-100 bg-blueprint-grid relative overflow-x-hidden">
-      {/* Interactive HTML5 Neural & Laser Grid Canvas */}
-      <NeuralGridCanvas />
+    <div className="min-h-screen bg-[#FAF7F2] text-[#26221E] font-sans antialiased selection:bg-[#EBF1EC] selection:text-[#36513F]">
+      {/* ======================== STICKY FROSTED HEADER ======================== */}
+      <header className="sticky top-0 z-30 bg-[#FAF7F2]/90 border-b border-[#E6DFD3] backdrop-blur-md">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-3">
+          <a
+            href="#"
+            className="font-serif text-xl font-semibold text-[#26221E] tracking-tight"
+          >
+            AI Ali
+          </a>
 
-      {/* Top Ambient Copper Radial Light */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-[500px] bg-arrakis-radial z-0" />
-
-      {/* Outer Blueprint Container Frame */}
-      <div className="relative z-10 mx-auto max-w-[1360px] border-x border-gridLine min-h-screen flex flex-col">
-        {/* ======================== STICKY NAVBAR ======================== */}
-        <header className="sticky top-0 z-40 border-b border-gridLine bg-obsidian/90 backdrop-blur-md">
-          <div className="flex items-center justify-between px-4 sm:px-8 h-16 gap-2">
-            <div className="flex items-center gap-4">
-              <a href="#" className="flex items-center group">
-                <span className="inline-flex items-center justify-center border border-copper bg-copper/15 px-3 py-1.5 font-mono text-xs sm:text-sm font-bold tracking-wider text-copper group-hover:bg-copper group-hover:text-black transition-colors">
-                  AI ALI
-                </span>
-              </a>
-            </div>
-
-            <nav className="hidden md:flex items-center gap-2 font-mono text-xs uppercase tracking-wider">
-              {[
-                { href: '#showcase', label: 'Prosjekter' },
-                { href: '#pipeline', label: 'KI-Pipeline' },
-                { href: '#tjenester', label: 'Tjenester' },
-                { href: '#vlog', label: 'Vlog' },
-              ].map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="px-3.5 py-2 text-zinc-400 hover:text-white transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            <div className="flex items-center gap-2">
+          <nav
+            aria-label="Hovedmeny"
+            className="hidden md:flex items-center gap-6 text-sm font-medium text-[#5C544B]"
+          >
+            {NAV_LINKS.map((link) => (
               <a
-                href="#kontakt"
-                className="inline-flex items-center gap-1.5 bg-copper hover:bg-copper-bright text-black font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider px-3.5 py-2 sm:px-4 sm:py-2.5 transition-all shadow-[0_0_25px_rgba(249,115,22,0.35)] min-h-[40px]"
+                key={link.href}
+                href={link.href}
+                className="hover:text-[#26221E] transition-colors"
               >
-                <span>Book KI-Prat</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                {link.label}
               </a>
+            ))}
+          </nav>
 
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden inline-flex items-center justify-center h-10 w-10 border border-gridLine bg-surface text-zinc-200 hover:text-copper"
-                aria-label="Meny"
-              >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
-            </div>
+          <div className="flex items-center gap-2">
+            <a
+              href="#kontakt"
+              className="bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] rounded-full px-4 py-2 text-xs sm:text-sm font-semibold min-h-[40px] inline-flex items-center gap-1.5 transition-colors"
+            >
+              <span>Book KI-prat</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-full border border-[#E6DFD3] bg-[#FFFDF9] text-[#26221E] hover:bg-[#F2EDE4] transition-colors"
+              aria-label="Meny"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
+        </div>
 
-          {mobileMenuOpen && (
-            <div className="md:hidden border-t border-gridLine bg-obsidian px-4 py-3 space-y-1.5 font-mono text-xs uppercase">
-              {[
-                { href: '#showcase', label: 'Prosjekter' },
-                { href: '#pipeline', label: 'KI-Pipeline' },
-                { href: '#tjenester', label: 'Tjenester' },
-                { href: '#vlog', label: 'Vlog' },
-                { href: '#kontakt', label: 'Kontakt' },
-              ].map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2.5 px-3 border border-gridLine bg-surface text-zinc-200"
-                >
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          )}
-        </header>
-
-        {/* ======================== HERO SECTION ======================== */}
-        <section className="relative border-b border-gridLine overflow-hidden">
-          <Crosshair className="hidden sm:block absolute top-3 left-3 z-20" />
-          <Crosshair className="hidden sm:block absolute top-3 right-3 z-20" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Left: Minimal High-Impact Hook */}
-            <div className="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-gridLine bg-obsidian/65 backdrop-blur-[2px]">
-              <div>
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="inline-flex items-center gap-2 border border-copper/40 bg-copper/10 px-3 py-1 font-mono text-[10px] sm:text-xs text-copper mb-6"
-                >
-                  <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                  <span>KI-KONSULENT & VISUELL SPESIALIST</span>
-                </motion.div>
-
-                <motion.h1
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.05 }}
-                  className="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white leading-[1.06]"
-                >
-                  Praktisk KI som{' '}
-                  <span className="bg-copper-gradient bg-clip-text text-transparent">
-                    skalerer bedriften.
-                  </span>
-                </motion.h1>
-
-                <motion.p
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 }}
-                  className="mt-5 text-base sm:text-lg text-zinc-300 max-w-md leading-relaxed"
-                >
-                  Fra vanlige produktbilder til ferdig reklamefilm – og faste KI-arbeidsflyter for
-                  teamet ditt.
-                </motion.p>
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.18 }}
-                className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+        {mobileMenuOpen && (
+          <nav
+            aria-label="Mobilmeny"
+            className="md:hidden divide-y divide-[#E6DFD3] border-t border-[#E6DFD3] bg-[#FFFDF9] px-4"
+          >
+            {[...NAV_LINKS, { href: '#kontakt', label: 'Kontakt' }].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block py-3.5 text-sm font-medium text-[#26221E] hover:text-[#4E6E58] transition-colors"
               >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        )}
+      </header>
+
+      {/* ======================== MAIN EDITORIAL CONTAINER ======================== */}
+      <main className="mx-auto max-w-6xl px-4 sm:px-8">
+        {/* ======================== EDITORIAL HERO ======================== */}
+        <section className="pt-8 sm:pt-14 pb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#665D53] mb-3">
+                KI-KONSULENT & VISUELL SPESIALIST
+              </p>
+
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-medium tracking-tight text-[#26221E] leading-[1.08]">
+                Praktisk KI som skalerer bedriften.
+              </h1>
+
+              <p className="mt-4 text-base sm:text-lg text-[#5C544B] max-w-lg leading-relaxed">
+                Fra vanlige produktbilder til ferdig reklamefilm – og faste KI-arbeidsflyter for
+                teamet ditt.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href="#showcase"
-                  className="inline-flex items-center justify-center gap-2.5 bg-copper hover:bg-copper-bright text-black font-mono text-xs sm:text-sm font-bold uppercase tracking-wider px-6 py-4 transition-all shadow-[0_0_35px_rgba(249,115,22,0.4)] min-h-[48px]"
+                  className="inline-flex items-center gap-2 bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] rounded-full px-6 py-3.5 text-sm font-semibold min-h-[46px] transition-colors"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Se Prosjekter</span>
+                  <span>Se prosjekter</span>
                 </a>
+
                 <a
-                  href="#kontakt"
-                  className="inline-flex items-center justify-center gap-2 border border-gridLine hover:border-copper bg-surface text-white font-mono text-xs sm:text-sm uppercase tracking-wider px-5 py-4 transition-colors min-h-[48px]"
+                  href="#lab"
+                  className="inline-flex items-center gap-2 bg-[#F2EDE4] hover:bg-[#EAE3D7] border border-[#E6DFD3] text-[#26221E] rounded-full px-5 py-3.5 text-sm font-medium min-h-[46px] transition-colors"
                 >
-                  <span>Book 20-min KI-prat</span>
-                  <ArrowRight className="w-4 h-4 text-copper" />
+                  <span>Lab & demoer</span>
+                  <ArrowRight className="w-4 h-4 text-[#4E6E58]" />
                 </a>
-              </motion.div>
+              </div>
             </div>
 
-            {/* Right: Showreel Video Viewport with HUD Brackets */}
-            <div className="lg:col-span-6 bg-surface relative flex flex-col justify-between overflow-hidden">
-              <div className="relative w-full aspect-video lg:aspect-auto lg:h-full lg:min-h-[360px] bg-black overflow-hidden group">
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/10] sm:aspect-video rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E6DFD3] bg-[#F2EDE4] shadow-soft-card">
                 <video
                   src="hero.mp4"
                   autoPlay
                   loop
                   playsInline
+                  preload="metadata"
                   muted={isHeroMuted}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-cover"
                 />
-                {/* Floating Mute Button */}
+
                 <button
-                  onClick={() => setIsHeroMuted(!isHeroMuted)}
-                  className="absolute top-3 right-3 sm:top-4 sm:right-4 z-20 inline-flex items-center gap-1.5 px-2.5 py-1 sm:px-3 sm:py-1.5 border border-gridLine hover:border-copper bg-obsidian/85 backdrop-blur-md font-mono text-[10px] sm:text-[11px] text-zinc-200 transition-colors"
+                  type="button"
+                  onClick={() => setIsHeroMuted((prev) => !prev)}
+                  className="absolute top-3 right-3 bg-[#FFFDF9]/90 backdrop-blur-md border border-[#E6DFD3] hover:border-[#D4CBB9] text-[#26221E] rounded-full px-3 py-1.5 text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
+                  aria-label={isHeroMuted ? 'Slå på lyd' : 'Demp lyd'}
                 >
                   {isHeroMuted ? (
                     <>
-                      <VolumeX className="w-3.5 h-3.5 text-copper" />
-                      <span>LYD PÅ</span>
+                      <VolumeX className="w-3.5 h-3.5 text-[#4E6E58]" />
+                      <span>Lyd på</span>
                     </>
                   ) : (
                     <>
-                      <Volume2 className="w-3.5 h-3.5 text-copper" />
-                      <span>LYD AKTIV</span>
+                      <Volume2 className="w-3.5 h-3.5 text-[#4E6E58]" />
+                      <span>Lyd aktiv</span>
                     </>
                   )}
                 </button>
-
-                {/* Corner HUD Brackets inside video - all 4 corners */}
-                <div className="pointer-events-none absolute top-3 left-3 w-3.5 h-3.5 border-t-2 border-l-2 border-copper/80" />
-                <div className="pointer-events-none absolute top-3 right-3 w-3.5 h-3.5 border-t-2 border-r-2 border-copper/80" />
-                <div className="pointer-events-none absolute bottom-3 left-3 w-3.5 h-3.5 border-b-2 border-l-2 border-copper/80" />
-                <div className="pointer-events-none absolute bottom-3 right-3 w-3.5 h-3.5 border-b-2 border-r-2 border-copper/80" />
               </div>
             </div>
           </div>
         </section>
 
-        {/* ======================== CONTINUOUS INFINITE MARQUEE TICKER ======================== */}
-        <div className="border-b border-gridLine bg-obsidian/95 py-3 overflow-hidden">
-          <div className="animate-marquee flex items-center gap-10 font-mono text-[11px] uppercase tracking-widest text-zinc-400">
-            {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-              <span key={idx} className="flex items-center gap-3 shrink-0">
-                <span className="h-1.5 w-1.5 rounded-full bg-copper" />
-                <span>{item}</span>
-              </span>
+        {/* ======================== KEY METRICS STRIP ======================== */}
+        <section aria-label="Nøkkeltall">
+          <div className="border-y border-[#E6DFD3] py-6 grid grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { target: 22, suffix: 'M+', label: 'Visninger med KI' },
+              { target: 85, suffix: '%', label: 'Raskere produksjon' },
+              { target: 108, suffix: 'K+', label: 'Følgere bygget' },
+              { target: 4, suffix: ' caser', label: 'Dokumenterte pipelines' },
+            ].map((metric) => (
+              <div key={metric.label}>
+                <div className="font-serif text-2xl sm:text-3xl font-medium text-[#26221E] tabular-nums">
+                  <AnimatedCounter target={metric.target} suffix={metric.suffix} />
+                </div>
+                <div className="text-xs sm:text-sm text-[#5C544B] mt-0.5">{metric.label}</div>
+              </div>
             ))}
           </div>
-        </div>
+        </section>
 
-        {/* ======================== SPACIOUS SHOWCASE SECTION ======================== */}
-        <section id="showcase" className="py-8 sm:py-10 px-4 sm:px-8 border-b border-gridLine">
+        {/* ======================== UTVALGTE PROSJEKTER ======================== */}
+        <section id="showcase" className="scroll-mt-20 py-10 sm:py-14">
           <SectionHeader
-            title="Utvalgte prosjekter."
+            eyebrow="UTVALGTE ARBEIDER"
+            title="Produksjoner & caser"
             subtitle="Trykk på et prosjekt for å se videoen og 3-stegs prosessen bak."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {PROJECTS.map((project) => {
+          <div
+            role="tablist"
+            aria-label="Filtrer prosjekter etter kategori"
+            className="flex flex-wrap items-center gap-1.5 mb-6"
+          >
+            {PROJECT_CATEGORIES.map((category) => {
+              const isSelected = selectedCategory === category.label;
+              return (
+                <button
+                  key={category.label}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedCategory(category.label)}
+                  className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium min-h-[38px] transition-colors ${
+                    isSelected
+                      ? 'bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9]'
+                      : 'bg-[#F2EDE4] text-[#5C544B] hover:bg-[#EAE3D7] border border-transparent'
+                  }`}
+                >
+                  {category.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="divide-y divide-[#E6DFD3] border-y border-[#E6DFD3] sm:border-0 sm:divide-y-0 sm:grid sm:grid-cols-2 sm:gap-6">
+            {filteredProjects.map((project) => {
               const isHovered = hoveredProjectId === project.id;
-              const hasLocalVideo =
-                project.heroVideoUrl && !project.heroVideoUrl.includes('tiktok.com');
+              const hasLocalVideo = Boolean(
+                project.heroVideoUrl && !project.heroVideoUrl.includes('tiktok.com')
+              );
 
               return (
-                <div
+                <article
                   key={project.id}
+                  onClick={() => openProject(project)}
                   onMouseEnter={() => setHoveredProjectId(project.id)}
                   onMouseLeave={() => setHoveredProjectId(null)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      openProject(project);
+                    }
+                  }}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Åpne case: ${project.title}`}
+                  className="py-6 sm:p-4 bg-transparent sm:bg-[#FFFDF9] border-0 sm:border sm:border-[#E6DFD3] sm:hover:border-[#D4CBB9] rounded-none sm:rounded-3xl shadow-none sm:shadow-soft-card cursor-pointer group transition-all flex flex-col justify-between focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4E6E58]"
                 >
-                  <SpotlightCard
-                    onClick={() => openProject(project)}
-                    className="cursor-pointer group border border-gridLine hover:border-copper/60 bg-obsidian/90 flex flex-col justify-between h-full transition-colors"
-                  >
-                    <div className="relative aspect-[16/10] overflow-hidden border-b border-gridLine bg-surface">
+                  <div>
+                    <div className="relative aspect-[16/10] rounded-2xl overflow-hidden bg-[#F2EDE4]">
                       {hasLocalVideo && isHovered ? (
                         <video
                           src={project.heroVideoUrl}
@@ -336,194 +355,228 @@ export function App() {
                           loop
                           muted
                           playsInline
-                          className="w-full h-full object-cover scale-105 transition-transform duration-500"
+                          preload="metadata"
+                          className="w-full h-full object-cover"
                         />
                       ) : (
                         <img
                           src={project.coverImage}
                           alt={project.title}
-                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                          loading="lazy"
+                          className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
                         />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-black/25" />
-
-                      <div className="absolute top-3 right-3 font-mono text-[10px]">
-                        <span className="px-2.5 py-1 bg-copper text-black font-bold">
-                          {project.impactBadge}
-                        </span>
-                      </div>
                     </div>
 
-                    <div className="p-6 flex items-center justify-between gap-4">
-                      <div>
-                        <div className="font-mono text-[11px] text-copper uppercase tracking-wider mb-1">
-                          {project.company}
-                        </div>
-                        <h3 className="font-display text-xl sm:text-2xl font-bold text-white group-hover:text-copper transition-colors">
-                          {project.title}
-                        </h3>
-                      </div>
-
-                      <div className="h-11 w-11 shrink-0 border border-gridLine group-hover:border-copper group-hover:bg-copper group-hover:text-black flex items-center justify-center transition-all">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mt-4">
+                      <span className="text-xs font-medium text-[#665D53]">{project.company}</span>
+                      <span className="bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9] rounded-full px-2.5 py-0.5 text-[11px] font-medium">
+                        {project.impactBadge}
+                      </span>
                     </div>
-                  </SpotlightCard>
-                </div>
+
+                    <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#26221E] group-hover:text-[#4E6E58] transition-colors mt-2">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-sm text-[#5C544B] line-clamp-2 mt-1.5 leading-relaxed">
+                      {project.pitch}
+                    </p>
+                  </div>
+
+                  <div className="mt-3 text-sm font-semibold text-[#4E6E58] inline-flex items-center gap-1">
+                    <span>Se case og prosess →</span>
+                  </div>
+                </article>
               );
             })}
           </div>
         </section>
 
-        {/* ======================== STREAMLINED 3-NODE SVG PIPELINE ======================== */}
+        {/* ======================== LAB & INTERAKTIV METODE ======================== */}
+        <LabSection />
         <InteractivePipeline />
 
-        {/* ======================== ANIMATED COUNT-UP TELEMETRY ======================== */}
-        <section className="py-12 sm:py-16 px-4 sm:px-8 border-b border-gridLine bg-obsidian/60">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {[
-              { target: 22, suffix: 'M+', label: 'Visninger med KI' },
-              { target: 85, suffix: '%', label: 'Raskere produksjon' },
-              { target: 108, suffix: 'K+', label: 'Følgere bygget' },
-              { target: 4, suffix: ' Caser', label: 'Dokumenterte pipelines' },
-            ].map((m, i) => (
-              <SpotlightCard
-                key={i}
-                className="p-6 sm:p-8 border border-gridLine bg-obsidian/90"
-              >
-                <div className="font-display text-3xl sm:text-5xl font-bold text-white">
-                  <AnimatedCounter target={m.target} suffix={m.suffix} />
-                </div>
-                <div className="mt-2 font-mono text-xs text-copper">{m.label}</div>
-              </SpotlightCard>
-            ))}
-          </div>
-        </section>
-
-        {/* ======================== SPACIOUS SERVICES SECTION ======================== */}
-        <section id="tjenester" className="py-8 sm:py-10 px-4 sm:px-8 border-b border-gridLine">
+        {/* ======================== TJENESTER ======================== */}
+        <section id="tjenester" className="scroll-mt-20 py-10 sm:py-14">
           <SectionHeader
-            title="Slik hjelper jeg dere."
-            subtitle="Ferdig produsert innhold eller opplæring av deres eget team."
+            eyebrow="TJENESTER"
+            title="Slik hjelper jeg dere"
+            subtitle="Ferdig produsert innhold eller praktisk opplæring av deres eget team."
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="divide-y divide-[#E6DFD3] border-y border-[#E6DFD3] sm:border-0 sm:divide-y-0 sm:grid lg:grid-cols-3 sm:gap-6">
             {MINIMAL_SERVICES.map((srv) => (
-              <SpotlightCard
+              <div
                 key={srv.id}
-                className="p-7 sm:p-8 border border-gridLine bg-obsidian/90 flex flex-col justify-between"
+                className="py-6 sm:p-6 bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#E6DFD3] sm:rounded-3xl sm:shadow-soft-card flex flex-col justify-between"
               >
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-copper/40 bg-copper/10 font-mono text-xs text-copper mb-5">
-                    <Zap className="w-3.5 h-3.5" />
+                  <span className="bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9] rounded-full px-3 py-1 text-xs font-medium inline-flex items-center gap-1.5 w-fit">
+                    <Zap className="w-3.5 h-3.5 text-[#4E6E58]" />
                     <span>{srv.metric}</span>
-                  </div>
+                  </span>
 
-                  <h3 className="font-display text-2xl font-bold text-white">{srv.title}</h3>
-                  <p className="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                  <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#26221E] mt-4">
+                    {srv.title}
+                  </h3>
+                  <p className="text-sm sm:text-base text-[#5C544B] mt-2 leading-relaxed">
                     {srv.oneLiner}
                   </p>
                 </div>
 
                 <button
+                  type="button"
                   onClick={() => handleServiceSelect(srv.title)}
-                  className="mt-8 w-full inline-flex items-center justify-between border border-gridLine hover:border-copper bg-surface hover:bg-copper hover:text-black text-white font-mono text-xs font-bold uppercase tracking-wider px-4 py-3.5 transition-all min-h-[46px]"
+                  className="mt-6 w-full inline-flex items-center justify-between rounded-full bg-[#F2EDE4] hover:bg-[#4E6E58] text-[#26221E] hover:text-[#FFFDF9] border border-[#E6DFD3] px-5 py-3 text-xs sm:text-sm font-semibold min-h-[44px] transition-colors"
                 >
                   <span>Velg {srv.title}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-              </SpotlightCard>
+              </div>
             ))}
           </div>
         </section>
 
-        {/* ======================== YOUTUBE AI-VLOG ======================== */}
+        {/* ======================== OPPSKRIFTER / VLOG ======================== */}
         <VlogSection />
 
-        {/* ======================== SPACIOUS CONTACT SECTION ======================== */}
-        <section id="kontakt" className="py-8 sm:py-10 px-4 sm:px-8 bg-obsidian/80">
+        {/* ======================== KONTAKT ======================== */}
+        <section id="kontakt" className="scroll-mt-20 py-12 sm:py-16 border-t border-[#E6DFD3]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            <div className="lg:col-span-6 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="h-1.5 w-1.5 rounded-full bg-copper" />
-                  <div className="h-[1.5px] w-12 bg-gradient-to-r from-copper to-transparent" />
-                </div>
-                <h2 className="font-display text-3xl sm:text-5xl font-bold text-white leading-tight">
-                  Klar for å sette KI i arbeid?
-                </h2>
-                <p className="mt-3 text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
-                  Book en uforpliktende 20-minutters kartlegging direkte med meg.
-                </p>
-              </div>
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#665D53] mb-3">
+                KONTAKT
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl font-medium text-[#26221E] leading-tight">
+                Klar for å sette KI i arbeid?
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-[#5C544B] max-w-md leading-relaxed">
+                Book en uforpliktende 20-minutters kartlegging direkte med meg.
+              </p>
 
-              <div className="mt-8 inline-flex items-center gap-2.5 p-3.5 border border-gridLine bg-obsidian font-mono text-xs w-fit">
-                <Mail className="w-4 h-4 text-copper" />
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="bg-[#F2EDE4] hover:bg-[#EAE3D7] border border-[#E6DFD3] text-[#26221E] rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium inline-flex items-center gap-2 transition-colors min-h-[42px]"
+                >
+                  <Copy className="w-3.5 h-3.5 text-[#4E6E58]" />
+                  <span>Kopier e-post</span>
+                </button>
+
                 <a
                   href="mailto:imran.jobb@gmail.com"
-                  className="text-copper hover:underline font-semibold"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#36513F] hover:text-[#4E6E58] underline underline-offset-4 transition-colors"
                 >
-                  imran.jobb@gmail.com
+                  <Mail className="w-4 h-4" />
+                  <span>imran.jobb@gmail.com</span>
                 </a>
               </div>
             </div>
 
-            <div className="lg:col-span-6 border border-gridLine bg-obsidian p-6 sm:p-8">
-              <div className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {['Reklame- & Produktfilm', 'KI-Implementering', 'Praktisk Workshop'].map(
-                    (opt) => {
-                      const active = selectedServiceInquiry === opt;
-                      return (
-                        <button
-                          key={opt}
-                          type="button"
-                          onClick={() => setSelectedServiceInquiry(opt)}
-                          className={`p-3 text-center border font-mono text-xs transition-all min-h-[44px] ${
-                            active
-                              ? 'border-copper bg-copper/15 text-white font-bold'
-                              : 'border-gridLine bg-surface text-zinc-400 hover:text-zinc-200'
-                          }`}
-                        >
-                          {opt}
-                        </button>
-                      );
-                    }
-                  )}
-                </div>
+            <div className="lg:col-span-7 bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#E6DFD3] sm:rounded-3xl sm:p-8 sm:shadow-soft-card space-y-5">
+              <div className="flex flex-wrap gap-2">
+                {['Reklame- & Produktfilm', 'KI-Implementering', 'Praktisk Workshop'].map(
+                  (opt) => {
+                    const active = selectedServiceInquiry === opt;
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => setSelectedServiceInquiry(opt)}
+                        className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium min-h-[40px] transition-colors ${
+                          active
+                            ? 'bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9]'
+                            : 'bg-[#F2EDE4] hover:bg-[#EAE3D7] text-[#5C544B] border border-[#E6DFD3]'
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  }
+                )}
+              </div>
 
+              <div>
+                <label htmlFor="company-name" className="sr-only">
+                  Bedriftsnavn (valgfritt)
+                </label>
                 <input
+                  id="company-name"
                   type="text"
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="Bedriftsnavn (valgfritt)"
-                  className="w-full border border-gridLine focus:border-copper bg-surface px-4 py-3.5 text-base sm:text-sm text-white outline-none transition-colors"
+                  className="bg-[#FAF7F2] sm:bg-[#FAF7F2] border border-[#E6DFD3] focus:border-[#4E6E58] rounded-2xl px-4 py-3.5 text-sm text-[#26221E] placeholder:text-[#665D53] outline-none w-full transition-colors"
                 />
-
-                <a
-                  href={buildMailtoLink()}
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-copper hover:bg-copper-bright text-black font-mono text-xs sm:text-sm font-bold uppercase tracking-wider py-4 px-6 transition-all shadow-[0_0_30px_rgba(249,115,22,0.35)] min-h-[50px]"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>Book 20-min KI-prat →</span>
-                </a>
               </div>
+
+              <a
+                href={buildMailtoLink()}
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] rounded-full py-3.5 px-6 text-sm font-semibold min-h-[48px] transition-colors"
+              >
+                <span>Book 20-min KI-prat →</span>
+              </a>
             </div>
           </div>
         </section>
+      </main>
 
-        {/* ======================== FOOTER ======================== */}
-        <footer className="border-t border-gridLine bg-obsidian px-4 py-6 sm:px-8 flex items-center justify-between font-mono text-xs text-zinc-500">
-          <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-copper" />
-            <span className="text-zinc-300 font-semibold">aiali.no</span>
+      {/* ======================== FOOTER ======================== */}
+      <footer className="border-t border-[#E6DFD3] mt-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-8 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-[#665D53]">
+          <div className="flex flex-wrap items-center gap-5">
+            <a href="#showcase" className="hover:text-[#26221E] transition-colors">
+              Prosjekter
+            </a>
+            <a href="#lab" className="hover:text-[#26221E] transition-colors">
+              Lab
+            </a>
+            <a href="#tjenester" className="hover:text-[#26221E] transition-colors">
+              Tjenester
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="hover:text-[#26221E] transition-colors font-medium text-[#5C544B]"
+            >
+              Kopier e-post
+            </button>
           </div>
-          <span>© {new Date().getFullYear()} Ali Anjum</span>
-        </footer>
-      </div>
+          <span>© 2026 Ali Anjum · aiali.no</span>
+        </div>
+      </footer>
+
+      {/* ======================== FLOATING EMAIL TOAST ======================== */}
+      {emailCopied && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-5 right-4 z-50 max-w-[calc(100vw-2rem)] bg-[#FFFDF9] border border-[#C9DEC9] rounded-2xl px-4 py-3 shadow-floating flex items-center gap-3 text-sm text-[#26221E]"
+        >
+          <span className="h-2 w-2 rounded-full bg-[#4E6E58] shrink-0" />
+          <span>E-post kopiert — imran.jobb@gmail.com</span>
+          <a
+            href="mailto:imran.jobb@gmail.com"
+            className="font-semibold text-[#36513F] whitespace-nowrap hover:underline"
+          >
+            Åpne e-post ↗
+          </a>
+          <button
+            type="button"
+            onClick={() => setEmailCopied(false)}
+            aria-label="Lukk varsel"
+            className="p-1 text-[#665D53] hover:text-[#26221E] transition-colors"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       <ProjectModal project={selectedProject} onClose={closeProject} />
     </div>
   );
 }
+
 export default App;
