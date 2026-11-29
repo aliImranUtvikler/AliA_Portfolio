@@ -89,6 +89,8 @@ export const ProjectModal: React.FC<{
                           <img
                             src={project.coverImage}
                             alt={project.title}
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover"
                           />
                         </div>
@@ -131,6 +133,8 @@ export const ProjectModal: React.FC<{
                   <img
                     src={project.coverImage}
                     alt={project.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full max-h-[50vh] sm:max-h-[65vh] object-cover rounded-2xl border border-[#E6DFD3]"
                   />
                 )}
@@ -230,6 +234,7 @@ export const ProjectModal: React.FC<{
                                   src={item.image}
                                   alt={item.label}
                                   loading="lazy"
+                                  decoding="async"
                                   className="w-full h-full object-cover object-top"
                                 />
                               </div>
@@ -248,6 +253,7 @@ export const ProjectModal: React.FC<{
                               src={project.processImage}
                               alt={`Prosess for ${project.title}`}
                               loading="lazy"
+                              decoding="async"
                               className="w-full rounded-2xl border border-[#E6DFD3] object-cover bg-[#F2EDE4]"
                             />
                           </div>

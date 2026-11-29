@@ -1,0 +1,43 @@
+# AI Ali — Ali Anjum (aiali.no)
+
+> Norsk KI-implementeringskonsulent, workshop-holder og visuell KI-spesialist basert i Norge. Hjelper norske bedrifter og nettbutikker med kommersiell KI-reklamefilm fra eksisterende produktbilder, automatiserte KI-arbeidsflyter og praktiske bedrifts-workshops.
+
+## Kjerne-tjenester
+
+1. **AI-Reklame & Produktfilm (Levering på 3–7 dager)**
+   - Gjør vanlige mobil- eller lagerbilder av fysiske produkter om til ferdige reklame- og instruksjonsfilmer uten kostbare location-shoots.
+   - Multi-vinkel produkt-låsing (Kling AI Assets) bevarer autentisk treverk, tekstil, passform og logo.
+   - Pilotpakker og fastpris avtales på forhånd.
+
+2. **KI-Implementering & Arbeidsflyt (Spar 10–20 timer i uken)**
+   - Kartlegging av flaskehalser i markeds- og innholdsproduksjon for SMB-er og e-handel.
+   - Oppsett av repeterbare produksjons-pipelines for bilde, video, stemme og merkevarekontinuitet direkte i teamets egne arbeidsflyter.
+
+3. **Praktiske Bedrifts-Workshops (100 % hands-on)**
+   - Halvdags eller heldags fysisk/digital trening der teamet jobber direkte med egne produkter og caser.
+   - Dekker produkt-autentisitet, karakterkontinuitet og skalerbar produksjon til annonser, TikTok, Reels og nettside.
+
+## Dokumenterte caser
+
+- **Teakklinikken (`@teakklinikken`) — Reklamefilm fra 14 lagerbilder:** 14 mobilbilder fra lageret ble bygget til en 3D-konsistent Kling AI-asset og plassert i et nordisk drømmeinteriør med filmatisk kamerabevegelse. 0 kr i studioleie og møbeltransport.
+- **Revira AS — Kommersiell instruksjonsfilm:** Steg-for-steg produktforklaring med 100 % syntetisk nordisk miljø, bevegelse (Kling AI) og norsk fortellerstemme (ElevenLabs).
+- **Real Karamel (`mjevo_production`) — Virtuell DJ-artist & merkevare:** 100 % KI-generert karakter med fast visuell identitet som har oppnådd over 22 millioner organiske visninger, 108 000+ følgere og 1,2 millioner likerklikk.
+- **Reborn Rebel — Mote & produkt-KI:** Ekte klesplagg brukt som direkte referanser (Image-to-Image) på virtuelle modeller i urbant miljø, med bevart tekstur og passform.
+
+## Lab & Live-demoer
+
+- **Vee — Matplan Pluss (`https://aiali.no/matplanpluss`):** KI-drevet ukesmeny og smart handleliste bygget på ukens faktiske dagligvaretilbud.
+- **Halloween (`https://aiali.no/halloween`):** Interaktiv sesong- og lydopplevelse med 20+ lydeffekter rett i nettleseren.
+
+## Ofte stilte spørsmål
+
+- **Autentisitet:** Fysiske produkter låses via multi-vinkel referansebilder (Image-to-Image / Kling Assets) slik at detaljer, teksturer og logo bevares.
+- **Leveringstid:** Typisk 3–7 dager for ferdig reklame- eller instruksjonsfilm (70–85 % raskere enn tradisjonelle opptak).
+- **Rettigheter & GDPR:** Kunden får fulle kommersielle rettigheter til ferdige filmer og arbeidsflyter, og prosjekter settes opp uten unødvendig eksponering av persondata.
+- **Byråsamarbeid:** Tilgjengelig som fast visuell KI-partner (white-label) for norske performance- og netthandelsbyråer.
+
+## Kontakt
+
+- Nettside: https://aiali.no/
+- Booking / Forespørsel: https://aiali.no/#kontakt
+- E-post: imran.jobb@gmail.com

@@ -228,26 +228,26 @@ export const PROJECTS: ProjectCase[] = [
     coverImage: 'images/projects/teakklinikken-cover.jpg',
     heroVideoUrl: 'video/projects/TeakBordStol_p.mp4',
     heroVideoPosterUrl: 'images/projects/teakklinikken-cover.jpg',
-    processImage: 'images/projects/teakklinikken-input-photos.png',
+    processImage: 'images/projects/teakklinikken-input-photos.webp',
     processDescription:
       'Arbeidsflyten eliminerer behovet for å frakte tunge designmøbler ut på fotoshoot: Kunden sendte 14 raske mobilbilder av spisebordet og stolene fra lageret på Instagram DM. Bildene ble samlet til en gjenbrukbar 3D-konsistent Asset i Kling AI. Deretter hentet vi en interiør-referanse fra Pinterest, byttet ut bordet og stolene i bildet med Teakklinikkens faktiske sett, og animerte lys og kamerabevegelse til en ferdig reklamefilm.',
     processGallery: [
       {
         step: '01 // INPUT FRA LAGER',
         label: '14 statiske lagerbilder på DM',
-        image: 'images/projects/teakklinikken-input-photos.png',
+        image: 'images/projects/teakklinikken-input-photos.webp',
         caption: 'Slik ser møblene vanligvis ut: Tatt raskt på lageret mot en hvit vegg.',
       },
       {
         step: '02 // PINTEREST SETTING',
         label: 'Valgt drømmelocation',
-        image: 'images/projects/teakklinikken-pinterest-ref.png',
+        image: 'images/projects/teakklinikken-pinterest-ref.webp',
         caption: 'Inspirasjonsbildet fra Pinterest der de originale møblene ble fjernet og erstattet med Teakklinikkens asset.',
       },
       {
         step: '03 // FERDIG FILM & REAKSJON',
         label: '«Den er kaos»',
-        image: 'images/projects/teakklinikken-result-dm.png',
+        image: 'images/projects/teakklinikken-result-dm.webp',
         caption: 'Møblene plassert i det nye rommet med filmatisk lys og bevegelse – levert rett på DM.',
       },
     ],
@@ -286,10 +286,10 @@ export const PROJECTS: ProjectCase[] = [
     company: 'Revira AS',
     tools: ['Nano Banana Pro', 'Kling AI', 'ElevenLabs', 'CapCut', 'Canva'],
     method: 'Inkrementell (Smidig) KI-Pipeline',
-    coverImage: 'images/projects/revira-cover.png',
+    coverImage: 'images/projects/revira-cover.webp',
     heroVideoUrl: 'video/projects/Revira_P_small.mp4',
     heroVideoPosterUrl: 'video/projects/Revira_P_small-Cover.jpg',
-    processImage: 'images/projects/revira-sand-process.png',
+    processImage: 'images/projects/revira-sand-process.webp',
     processDescription:
       'Arbeidsprosessen var bygget opp rundt en smidig og inkrementell metode. Det visuelle grunnlaget ble generert med nøye kontrollerte bildemodeller, før bildene ble gitt liv og flytende bevegelser ved hjelp av Kling AI. For å sikre en profesjonell og pedagogisk tone, ble fortellerstemmen syntetisert i ElevenLabs. Til slutt ble alle elementene satt sammen, klippet og optimalisert med teksting i CapCut og Canva for å sikre maksimal effekt på mobile flater.',
     metrics: [
@@ -327,9 +327,9 @@ export const PROJECTS: ProjectCase[] = [
     company: 'Eget prosjekt (mjevo_production)',
     tools: ['Nano Banana Pro', 'Kling AI', 'Suno', 'CapCut'],
     method: 'Karakterdesign & Tekst-til-Video Kontinuitet',
-    coverImage: 'images/projects/karamel-cover.png',
+    coverImage: 'images/projects/karamel-cover.webp',
     heroVideoUrl: 'https://www.tiktok.com/@mjevo_production/video/7463472292215934230',
-    processImage: 'images/projects/karamel-process.png',
+    processImage: 'images/projects/karamel-process.webp',
     processDescription:
       'Nøkkelen til suksessen bak Real Karamel ligger i et systematisk arbeid med å opprettholde visuell kontinuitet. Jeg utviklet en dyptgående karakterprofil med faste attributter for alder, klesstil og personlighet for å sikre at hun ser lik ut hver gang. Ved å bruke detaljerte prompter og ren Tekst-til-Video-funksjonalitet oppnådde jeg maksimal kontroll over karakterens bevegelser. Musikken ble skapt med Suno, før alt ble satt sammen, klippet og optimalisert for TikTok-formatet i CapCut.',
     metrics: [
@@ -367,10 +367,10 @@ export const PROJECTS: ProjectCase[] = [
     company: 'Reborn Rebel',
     tools: ['Nano Banana Pro', 'Kling AI', 'CapCut'],
     method: 'Referanse-KI (Image-to-Image) & Bilde-til-Video',
-    coverImage: 'images/projects/reborn-cover.png',
+    coverImage: 'images/projects/reborn-cover.webp',
     heroVideoUrl: 'video/projects/Reborn_P_hero.mp4',
     heroVideoPosterUrl: 'video/projects/Reborn_P_hero-Cover.jpg',
-    processImage: 'images/projects/reborn-process.png',
+    processImage: 'images/projects/reborn-process.webp',
     processDescription:
       'For å oppnå den sømløse blandingen av virkelighet og KI, ble ekte fotografier av plaggene brukt som direkte referanser (Image-to-Image). Dette gjorde det mulig å beholde klærnes autentiske tekstur, passform og detaljer på virtuelle modeller i det urbane landskapet. Stillbildene ble deretter animert med bilde-til-video-teknologi og klippet dynamisk i CapCut.',
     metrics: [
@@ -423,7 +423,7 @@ export const VLOG_EPISODES: VlogEpisode[] = [
     title: 'Slik bygget jeg en 100 % KI-artist som fikk 22 millioner visninger',
     status: 'PLANLAGT',
     duration: '06:45',
-    thumbnail: 'images/projects/karamel-process.png',
+    thumbnail: 'images/projects/karamel-process.webp',
     hook: 'De fleste som prøver å lage KI-video får et nytt ansikt hver gang de trykker generer. Her viser jeg det eksakte systemet bak Real Karamel.',
     businessProblem:
       'Hvordan skape visuell kontinuitet og bygge en gjenkjennelig merkevare med generativ KI uten at uttrykket spriker.',
@@ -441,7 +441,7 @@ export const VLOG_EPISODES: VlogEpisode[] = [
     title: 'Slik lager du reklamefilm med bedriftens EKTE klær ved hjelp av KI',
     status: 'PLANLAGT',
     duration: '07:20',
-    thumbnail: 'images/projects/reborn-process.png',
+    thumbnail: 'images/projects/reborn-process.webp',
     hook: 'Den største feilen bedrifter gjør med KI er at produktet deres ser falskt ut. Slik låser du det fysiske produktet ditt inn i en KI-video.',
     businessProblem:
       'Nettbutikker og merkevarer trenger nytt videomateriell hver uke, men har ikke budsjett til å leie filmteam for hvert plagg.',
@@ -455,7 +455,50 @@ export const VLOG_EPISODES: VlogEpisode[] = [
   },
 ];
 
-export const FAQ_ITEMS = [];
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'autentisitet',
+    question: 'Ser våre fysiske produkter, møbler og klær 100 % ekte ut i KI-video?',
+    answer:
+      'Ja. Vi bruker multi-vinkel produkt-låsing (Kling AI Assets og Image-to-Image-ankring) basert på 5–15 vanlige mobil- eller lagerbilder av deres faktiske vare. Treverk, sømmer, passform og logoer bevares tro mot originalen, slik at dere får kommersiell reklamefilm uten å sende produkter på kostbare location-shoots.',
+  },
+  {
+    id: 'workshop',
+    question: 'Hvordan foregår en praktisk KI-workshop for vår bedrift?',
+    answer:
+      'Workshopen kjøres fysisk eller digitalt som en 100 % hands-on halvdags- eller heldagssamling. I stedet for generisk teori jobber teamet deres direkte med bedriftens egne produkter, maler og flaskehalser. Dere går ut av rommet med ferdige produksjoner, prompt-bibliotek og en repeterbar arbeidsflyt dere kan bruke dagen etter.',
+  },
+  {
+    id: 'leveringstid',
+    question: 'Hvor raskt kan du levere en ferdig reklame- eller instruksjonsfilm?',
+    answer:
+      'Normal leveringstid er 3–7 dager fra vi mottar enkle produktbilder eller teknisk underlag – opptil 70–85 % raskere enn tradisjonelle opptak som krever studio, værforbehold og reise. Vi jobber smidig og inkrementelt med raske avsjekk underveis så dere alltid har full kontroll på uttrykket.',
+  },
+  {
+    id: 'pilot-pris',
+    question: 'Hvordan prises oppdrag, og kan vi starte med en liten pilot?',
+    answer:
+      'Alle oppdrag avtales med tydelig omfang og fastpris på forhånd før vi starter, slik at det aldri kommer overraskelser. De fleste nye kunder begynner med en avgrenset pilotpakke – for eksempel én til tre produktfilmer eller en halvdags workshop – før de skalerer til fast produksjon eller implementering.',
+  },
+  {
+    id: 'rettigheter-gdpr',
+    question: 'Hvem eier rettighetene til filmene, og hvordan ivaretas GDPR?',
+    answer:
+      'Dere får fulle kommersielle bruksrettigheter til alt ferdig materiale på tvers av nettside, annonser, TikTok og Reels. For produkter og syntetiske miljøer benyttes ingen persondata, og ved implementering hos dere settes arbeidsflytene opp i tråd med gjeldende personvern- og bedriftskrav.',
+  },
+  {
+    id: 'byra-samarbeid',
+    question: 'Jobber du også som fast underleverandør for byråer og nettbutikker?',
+    answer:
+      'Ja. Jeg samarbeider både direkte med norske nettbutikker og B2B-bedrifter, og som fast visuell KI-partner for performance-, reklame- og Shopify-byråer som trenger høyere videotakt til Meta og TikTok uten å utvide eget filmteam.',
+  },
+];
 
 export interface LabProject {
   id: string;

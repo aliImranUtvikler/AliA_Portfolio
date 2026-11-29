@@ -29,6 +29,7 @@ export const VlogSection: React.FC = () => {
                     src={ep.thumbnail}
                     alt={ep.title}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-center"
                   />
                   <div className="absolute top-3 right-3">

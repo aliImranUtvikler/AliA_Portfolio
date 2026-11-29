@@ -10,12 +10,14 @@ import {
   Mail,
   Zap,
   Copy,
+  Check,
 } from 'lucide-react';
 import { PROJECTS, ProjectCase } from './data/siteData';
 import { AnimatedCounter, SectionHeader } from './components/BlueprintHelpers';
 import { LabSection } from './components/LabSection';
 import { InteractivePipeline } from './components/InteractivePipeline';
 import { VlogSection } from './components/VlogSection';
+import { FaqSection } from './components/FaqSection';
 import { ProjectModal } from './components/ProjectModal';
 
 const MINIMAL_SERVICES = [
@@ -53,6 +55,7 @@ const NAV_LINKS = [
   { href: '#pipeline', label: 'Metode' },
   { href: '#tjenester', label: 'Tjenester' },
   { href: '#vlog', label: 'Oppskrifter' },
+  { href: '#faq', label: 'FAQ' },
 ];
 
 export function App() {
@@ -62,9 +65,11 @@ export function App() {
   const [isHeroMuted, setIsHeroMuted] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const [selectedServiceInquiry, setSelectedServiceInquiry] = useState('Reklame- & Produktfilm');
+  const [selectedServiceInquiry, setSelectedServiceInquiry] = useState(MINIMAL_SERVICES[0].title);
   const [companyName, setCompanyName] = useState('');
+  const [inquiryNote, setInquiryNote] = useState('');
   const [emailCopied, setEmailCopied] = useState(false);
+  const [toastMessage, setToastMessage] = useState('E-post kopiert — imran.jobb@gmail.com');
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -108,6 +113,17 @@ export function App() {
 
   const handleCopyEmail = () => {
     navigator.clipboard?.writeText('imran.jobb@gmail.com').catch(() => {});
+    setToastMessage('E-post kopiert — imran.jobb@gmail.com');
+    setEmailCopied(true);
+  };
+
+  const handleCopyInquiry = () => {
+    const trimmedNote = inquiryNote.trim();
+    const formatted = `Til: imran.jobb@gmail.com\nTjeneste: ${selectedServiceInquiry}\nBedrift: ${
+      companyName || 'Ikke oppgitt'
+    }\n${trimmedNote ? `Notat: ${trimmedNote}\n` : ''}`;
+    navigator.clipboard?.writeText(formatted).catch(() => {});
+    setToastMessage('E-post + forespørsel kopiert — lim inn i din e-post');
     setEmailCopied(true);
   };
 
@@ -115,10 +131,12 @@ export function App() {
     const subject = encodeURIComponent(
       `KI-Prat via aiali.no: ${selectedServiceInquiry}${companyName ? ` (${companyName})` : ''}`
     );
+    const trimmedNote = inquiryNote.trim();
+    const noteLine = trimmedNote ? `Utfordring / mål: ${trimmedNote}\n` : '';
     const body = encodeURIComponent(
       `Hei Ali,\n\nVi ønsker en 20-minutters KI-prat om: ${selectedServiceInquiry}.\nBedrift: ${
         companyName || ''
-      }\n\nMvh,\n`
+      }\n${noteLine}\nMvh,\n`
     );
     return `mailto:imran.jobb@gmail.com?subject=${subject}&body=${body}`;
   };
@@ -363,6 +381,7 @@ export function App() {
                           src={project.coverImage}
                           alt={project.title}
                           loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500"
                         />
                       )}
@@ -441,6 +460,9 @@ export function App() {
         {/* ======================== OPPSKRIFTER / VLOG ======================== */}
         <VlogSection />
 
+        {/* ======================== OFTE STILTE SPØRSMÅL (FAQ) ======================== */}
+        <FaqSection />
+
         {/* ======================== KONTAKT ======================== */}
         <section id="kontakt" className="scroll-mt-20 py-12 sm:py-16 border-t border-[#E6DFD3]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
@@ -473,29 +495,41 @@ export function App() {
                   <span>imran.jobb@gmail.com</span>
                 </a>
               </div>
+
+              <ul className="text-xs sm:text-sm text-[#5C544B] space-y-2 mt-6 pt-5 border-t border-[#E6DFD3]">
+                {[
+                  '«Den er kaos!» — Teakklinikken etter reklamefilm fra 14 lagerbilder',
+                  'Fastpris avtalt på forhånd · Start gjerne med en pilot',
+                  'Uforpliktende 20-min prat · Svar innen 24 timer',
+                ].map((trustPoint) => (
+                  <li key={trustPoint} className="flex items-start gap-2">
+                    <Check className="w-4 h-4 text-[#4E6E58] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{trustPoint}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="lg:col-span-7 bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#E6DFD3] sm:rounded-3xl sm:p-8 sm:shadow-soft-card space-y-5">
-              <div className="flex flex-wrap gap-2">
-                {['Reklame- & Produktfilm', 'KI-Implementering', 'Praktisk Workshop'].map(
-                  (opt) => {
-                    const active = selectedServiceInquiry === opt;
-                    return (
-                      <button
-                        key={opt}
-                        type="button"
-                        onClick={() => setSelectedServiceInquiry(opt)}
-                        className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium min-h-[40px] transition-colors ${
-                          active
-                            ? 'bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9]'
-                            : 'bg-[#F2EDE4] hover:bg-[#EAE3D7] text-[#5C544B] border border-[#E6DFD3]'
-                        }`}
-                      >
-                        {opt}
-                      </button>
-                    );
-                  }
-                )}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {MINIMAL_SERVICES.map((srv) => srv.title).map((opt) => {
+                  const active = selectedServiceInquiry === opt;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => setSelectedServiceInquiry(opt)}
+                      className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium min-h-[40px] transition-colors ${
+                        active
+                          ? 'bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9]'
+                          : 'bg-[#F2EDE4] hover:bg-[#EAE3D7] text-[#5C544B] border border-[#E6DFD3]'
+                      }`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
               </div>
 
               <div>
@@ -512,12 +546,36 @@ export function App() {
                 />
               </div>
 
-              <a
-                href={buildMailtoLink()}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] rounded-full py-3.5 px-6 text-sm font-semibold min-h-[48px] transition-colors"
-              >
-                <span>Book 20-min KI-prat →</span>
-              </a>
+              <div>
+                <label htmlFor="inquiry-note" className="sr-only">
+                  Utfordring eller mål (valgfritt)
+                </label>
+                <textarea
+                  id="inquiry-note"
+                  rows={3}
+                  value={inquiryNote}
+                  onChange={(e) => setInquiryNote(e.target.value)}
+                  placeholder="Kort om hva dere vil løse – f.eks. produktfilm, workshop eller arbeidsflyt (valgfritt)"
+                  className="bg-[#FAF7F2] sm:bg-[#FAF7F2] border border-[#E6DFD3] focus:border-[#4E6E58] rounded-2xl px-4 py-3 text-sm text-[#26221E] placeholder:text-[#665D53] outline-none w-full transition-colors resize-none"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <a
+                  href={buildMailtoLink()}
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] rounded-full py-3.5 px-6 text-sm font-semibold min-h-[48px] transition-colors"
+                >
+                  <span>Send forespørsel (20-min KI-prat) →</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyInquiry}
+                  className="w-full text-center text-xs font-medium text-[#5C544B] hover:text-[#26221E] py-1.5 transition-colors"
+                >
+                  Åpner ikke e-postklienten seg? Kopier ferdig forespørsel og e-post
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -535,6 +593,9 @@ export function App() {
             </a>
             <a href="#tjenester" className="hover:text-[#26221E] transition-colors">
               Tjenester
+            </a>
+            <a href="#faq" className="hover:text-[#26221E] transition-colors">
+              FAQ
             </a>
             <button
               type="button"
@@ -556,7 +617,7 @@ export function App() {
           className="fixed bottom-5 right-4 z-50 max-w-[calc(100vw-2rem)] bg-[#FFFDF9] border border-[#C9DEC9] rounded-2xl px-4 py-3 shadow-floating flex items-center gap-3 text-sm text-[#26221E]"
         >
           <span className="h-2 w-2 rounded-full bg-[#4E6E58] shrink-0" />
-          <span>E-post kopiert — imran.jobb@gmail.com</span>
+          <span>{toastMessage}</span>
           <a
             href="mailto:imran.jobb@gmail.com"
             className="font-semibold text-[#36513F] whitespace-nowrap hover:underline"

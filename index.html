@@ -12,10 +12,21 @@
       content="Ali Anjum (AI Ali) hjelper norske bedrifter med praktisk KI-implementering, automatiserte arbeidsflyter og kommersiell KI-videoproduksjon som kutter tid og kostnader."
     />
     <meta name="keywords" content="KI konsulent, AI konsulent Norge, KI implementering, AI videoproduksjon, Kling AI, arbeidsflyt automatisering, Ali Anjum, aiali.no" />
+    <link rel="canonical" href="https://aiali.no/" />
     <meta property="og:title" content="AI Ali — KI-Implementeringskonsulent & Visuell KI-Spesialist" />
     <meta property="og:description" content="Fra virale KI-produksjoner (22M+ visninger) til skreddersydd KI-implementering som effektiviserer bedriften din." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://aiali.no" />
+    <meta property="og:locale" content="nb_NO" />
+    <meta property="og:site_name" content="AI Ali — aiali.no" />
+    <meta property="og:image" content="https://aiali.no/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AI Ali — Praktisk KI som skalerer bedriften" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI Ali — KI-Implementeringskonsulent & Visuell KI-Spesialist" />
+    <meta name="twitter:description" content="Fra virale KI-produksjoner (22M+ visninger) til skreddersydd KI-implementering som effektiviserer bedriften din." />
+    <meta name="twitter:image" content="https://aiali.no/og-image.jpg" />
 
     <!-- Google Fonts: Fraunces, Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,17 +40,111 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "AI Ali — Ali Anjum",
-        "url": "https://aiali.no",
-        "description": "Konsulent innen praktisk KI-implementering, KI-arbeidsflyter, workshops og visuell KI-produksjon for norske bedrifter.",
-        "founder": {
-          "@type": "Person",
-          "name": "Ali Anjum",
-          "jobTitle": "KI-Implementeringskonsulent & Visuell KI-Spesialist"
-        },
-        "email": "imran.jobb@gmail.com",
-        "areaServed": "NO"
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://aiali.no/#service",
+            "name": "AI Ali — Ali Anjum",
+            "url": "https://aiali.no",
+            "image": "https://aiali.no/og-image.jpg",
+            "description": "Konsulent innen praktisk KI-implementering, KI-arbeidsflyter, workshops og visuell KI-produksjon for norske bedrifter.",
+            "email": "imran.jobb@gmail.com",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Norway"
+            },
+            "knowsLanguage": ["nb", "no", "en"],
+            "founder": {
+              "@type": "Person",
+              "name": "Ali Anjum",
+              "jobTitle": "KI-Implementeringskonsulent & Visuell KI-Spesialist"
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "KI-tjenester for bedrifter",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "AI-Reklame & Produktfilm",
+                    "description": "Nøkkelferdig kommersiell reklamefilm, produktvideo og instruksjonsfilm med låst produkt-autentisitet og syntetisk fortellerstemme."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "KI-Implementering",
+                    "description": "Kartlegging av flaskehalser, oppsett av skreddersydde KI-arbeidsflyter, prompt-biblioteker og 1-til-1 oppfølging for norske bedrifter."
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Bedrifts-Workshop",
+                    "description": "Praktisk halvdags eller heldags hands-on KI-workshop der teamet jobber direkte med egne produkter og arbeidsflyter."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://aiali.no/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Ser våre fysiske produkter, møbler og klær 100 % ekte ut i KI-video?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ja. Vi bruker multi-vinkel produkt-låsing (Kling AI Assets og Image-to-Image-ankring) basert på 5–15 vanlige mobil- eller lagerbilder av deres faktiske vare. Treverk, sømmer, passform og logoer bevares tro mot originalen, slik at dere får kommersiell reklamefilm uten å sende produkter på kostbare location-shoots."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Hvordan foregår en praktisk KI-workshop for vår bedrift?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Workshopen kjøres fysisk eller digitalt som en 100 % hands-on halvdags- eller heldagssamling. I stedet for generisk teori jobber teamet deres direkte med bedriftens egne produkter, maler og flaskehalser. Dere går ut av rommet med ferdige produksjoner, prompt-bibliotek og en repeterbar arbeidsflyt dere kan bruke dagen etter."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Hvor raskt kan du levere en ferdig reklame- eller instruksjonsfilm?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Normal leveringstid er 3–7 dager fra vi mottar enkle produktbilder eller teknisk underlag – opptil 70–85 % raskere enn tradisjonelle opptak som krever studio, værforbehold og reise. Vi jobber smidig og inkrementelt med raske avsjekk underveis så dere alltid har full kontroll på uttrykket."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Hvordan prises oppdrag, og kan vi starte med en liten pilot?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Alle oppdrag avtales med tydelig omfang og fastpris på forhånd før vi starter, slik at det aldri kommer overraskelser. De fleste nye kunder begynner med en avgrenset pilotpakke – for eksempel én til tre produktfilmer eller en halvdags workshop – før de skalerer til fast produksjon eller implementering."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Hvem eier rettighetene til filmene, og hvordan ivaretas GDPR?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Dere får fulle kommersielle bruksrettigheter til alt ferdig materiale på tvers av nettside, annonser, TikTok og Reels. For produkter og syntetiske miljøer benyttes ingen persondata, og ved implementering hos dere settes arbeidsflytene opp i tråd med gjeldende personvern- og bedriftskrav."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Jobber du også som fast underleverandør for byråer og nettbutikker?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ja. Jeg samarbeider både direkte med norske nettbutikker og B2B-bedrifter, og som fast visuell KI-partner for performance-, reklame- og Shopify-byråer som trenger høyere videotakt til Meta og TikTok uten å utvide eget filmteam."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
