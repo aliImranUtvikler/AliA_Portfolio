@@ -4,16 +4,19 @@ const ALLOWED_ORIGINS = new Set([
   'https://aiali.no',
   'https://www.aiali.no',
   'https://aliimranutvikler.github.io',
-  'http://localhost:5173',
-  'http://127.0.0.1:5173',
+  ...(Deno.env.get('ALLOW_LOCALHOST_ORIGIN') === 'true'
+    ? ['http://localhost:5173', 'http://127.0.0.1:5173']
+    : []),
 ]);
 
 const MAX_BODY_BYTES = 4096;
 const MAX_QUERY_LENGTH = 280;
+const BURST_WINDOW_SECONDS = 60;
 const BURST_WINDOW_MS = 60_000;
-const BURST_LIMIT = 5;
-const DAILY_IP_LIMIT = 15;
-const DAILY_GLOBAL_LIMIT = 200;
+const BURST_LIMIT = 4;
+const DAILY_IP_LIMIT = 10;
+const DAILY_GLOBAL_LIMIT = 100;
+const MONTHLY_GLOBAL_LIMIT = 1500;
 
 const ALLOWED_PROJECT_IDS = new Set(['teakklinikken', 'reborn-rebel', 'revira-promo', 'none']);
 const ALLOWED_FAQ_IDS = new Set([
@@ -265,6 +268,8 @@ function corsHeadersFor(origin: string): HeadersInit {
 function jsonResponse(body: unknown, status: number, origin?: string): Response {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json; charset=utf-8',
+    'X-Content-Type-Options': 'nosniff',
+    'Cache-Control': 'no-store',
   };
   if (origin) {
     Object.assign(headers, corsHeadersFor(origin));
@@ -307,15 +312,16 @@ function clampFramingText(raw: unknown): string {
 }
 
 function extractClientIp(req: Request): string {
-  const xff = req.headers.get('x-forwarded-for');
-  if (xff) {
-    const first = xff.split(',')[0]?.trim();
-    if (first) return first;
-  }
   const cfIp = req.headers.get('cf-connecting-ip')?.trim();
   if (cfIp) return cfIp;
   const realIp = req.headers.get('x-real-ip')?.trim();
   if (realIp) return realIp;
+  const xff = req.headers.get('x-forwarded-for');
+  if (xff) {
+    const parts = xff.split(',').map((part) => part.trim()).filter(Boolean);
+    const last = parts[parts.length - 1];
+    if (last) return last;
+  }
   return 'unknown';
 }
 
@@ -560,68 +566,66 @@ Deno.serve(async (req: Request) => {
     return jsonResponse({ error: 'Query cannot be empty' }, 400, origin);
   }
 
+  const salt = Deno.env.get('RATE_LIMIT_SALT');
+  const supabaseUrl = Deno.env.get('SUPABASE_URL');
+  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+
+  if (!salt || !supabaseUrl || !serviceRoleKey) {
+    console.error('Missing required rate-limit environment variables');
+    return jsonResponse({ error: 'Tjenesten er midlertidig utilgjengelig.' }, 503, origin);
+  }
+
   const nowMs = Date.now();
   const todayUtc = new Date(nowMs).toISOString().slice(0, 10);
   const clientIp = extractClientIp(req);
-  const salt = Deno.env.get('RATE_LIMIT_SALT') || 'aiali-portfolio-default-salt';
   const ipHash = await sha256Hex(`${todayUtc}:${salt}:${clientIp}`);
 
   if (!checkInMemoryBurst(ipHash, nowMs)) {
     return jsonResponse({ error: 'For mange forespørsler på kort tid. Prøv igjen om et minutt.' }, 429, origin);
   }
 
-  const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  try {
+    const supabase = createClient(supabaseUrl, serviceRoleKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
 
-  if (supabaseUrl && serviceRoleKey) {
-    try {
-      const supabase = createClient(supabaseUrl, serviceRoleKey, {
-        auth: { persistSession: false, autoRefreshToken: false },
-      });
+    const { data: quotaRows, error: quotaError } = await supabase.rpc('consume_portfolio_ai_quota', {
+      p_ip_hash: ipHash,
+      p_day_bucket: todayUtc,
+      p_burst_window_seconds: BURST_WINDOW_SECONDS,
+      p_burst_limit: BURST_LIMIT,
+      p_daily_ip_limit: DAILY_IP_LIMIT,
+      p_daily_global_limit: DAILY_GLOBAL_LIMIT,
+      p_monthly_global_limit: MONTHLY_GLOBAL_LIMIT,
+    });
 
-      const burstCutoffIso = new Date(nowMs - BURST_WINDOW_MS).toISOString();
-
-      const [burstRes, dailyIpRes, dailyGlobalRes] = await Promise.all([
-        supabase
-          .from('portfolio_ai_usage')
-          .select('id', { count: 'exact', head: true })
-          .eq('ip_hash', ipHash)
-          .gte('created_at', burstCutoffIso),
-        supabase
-          .from('portfolio_ai_usage')
-          .select('id', { count: 'exact', head: true })
-          .eq('ip_hash', ipHash)
-          .eq('day_bucket', todayUtc),
-        supabase
-          .from('portfolio_ai_usage')
-          .select('id', { count: 'exact', head: true })
-          .eq('day_bucket', todayUtc),
-      ]);
-
-      if (burstRes.error || dailyIpRes.error || dailyGlobalRes.error) {
-        console.error('Rate limit query failed:', burstRes.error || dailyIpRes.error || dailyGlobalRes.error);
-      } else {
-        if ((burstRes.count ?? 0) >= BURST_LIMIT) {
-          return jsonResponse({ error: 'For mange forespørsler på kort tid. Prøv igjen om et minutt.' }, 429, origin);
-        }
-        if ((dailyIpRes.count ?? 0) >= DAILY_IP_LIMIT) {
-          return jsonResponse({ error: 'Daglig grense nådd for denne sesjonen.' }, 429, origin);
-        }
-        if ((dailyGlobalRes.count ?? 0) >= DAILY_GLOBAL_LIMIT) {
-          return jsonResponse({ error: 'Tjenesten har nådd daglig kapasitetsgrense.' }, 429, origin);
-        }
-      }
-
-      const { error: insertError } = await supabase
-        .from('portfolio_ai_usage')
-        .insert({ ip_hash: ipHash, day_bucket: todayUtc });
-
-      if (insertError) {
-        console.error('Rate limit usage insert failed:', insertError);
-      }
-    } catch (err) {
-      console.error('Supabase rate-limit error:', err);
+    const quota = Array.isArray(quotaRows) ? quotaRows[0] : quotaRows;
+    if (quotaError || !quota || typeof quota.allowed !== 'boolean') {
+      console.error('Rate limit RPC failed:', quotaError);
+      return jsonResponse({ error: 'Tjenesten er midlertidig utilgjengelig.' }, 503, origin);
     }
+
+    if (quota.allowed !== true) {
+      let message = 'Kapasitetsgrense nådd. Prøv igjen senere.';
+      switch (quota.reason) {
+        case 'burst_limit':
+          message = 'For mange forespørsler på kort tid. Prøv igjen om et minutt.';
+          break;
+        case 'daily_ip_limit':
+          message = 'Daglig grense nådd for denne sesjonen.';
+          break;
+        case 'daily_global_limit':
+          message = 'Tjenesten har nådd daglig kapasitetsgrense.';
+          break;
+        case 'monthly_global_limit':
+          message = 'Tjenesten har nådd månedlig kapasitetsgrense.';
+          break;
+      }
+      return jsonResponse({ error: message }, 429, origin);
+    }
+  } catch (err) {
+    console.error('Supabase rate-limit error:', err);
+    return jsonResponse({ error: 'Tjenesten er midlertidig utilgjengelig.' }, 503, origin);
   }
 
   const geminiApiKey = Deno.env.get('PORTFOLIO_GEMINI_API_KEY') || Deno.env.get('GEMINI_API_KEY');
@@ -640,6 +644,7 @@ Deno.serve(async (req: Request) => {
         'Content-Type': 'application/json',
         'x-goog-api-key': geminiApiKey,
       },
+      signal: AbortSignal.timeout(12_000),
       body: JSON.stringify({
         systemInstruction: {
           parts: [{ text: SYSTEM_INSTRUCTIONS }],
@@ -652,7 +657,8 @@ Deno.serve(async (req: Request) => {
         ],
         generationConfig: {
           temperature: 0.3,
-          maxOutputTokens: 1200,
+          maxOutputTokens: 900,
+          thinkingConfig: { thinkingBudget: 0 },
           responseMimeType: 'application/json',
           responseSchema: RESPONSE_SCHEMA,
         },

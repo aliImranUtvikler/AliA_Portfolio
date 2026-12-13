@@ -4,6 +4,7 @@ import { X, ArrowRight, Radio } from 'lucide-react';
 import { A2UiSurface, IntentChip } from '../../agentic/protocol';
 import {
   STARTER_INTENT_CHIPS,
+  hasPresetIntent,
   runInstantIntent,
   runAgenticQuery,
 } from '../../agentic/intentEngine';
@@ -104,8 +105,7 @@ export function useAgenticStage(): AgenticStageController {
 
   const handleFollowUpChip = useCallback(
     (chip: IntentChip) => {
-      const matchesStarter = STARTER_INTENT_CHIPS.some((c) => c.id === chip.id);
-      if (matchesStarter) {
+      if (hasPresetIntent(chip.id)) {
         handleInstantChip(chip);
       } else {
         setQuery(chip.query);
@@ -164,6 +164,7 @@ export const AgenticHeroControls: React.FC<{ controller: AgenticStageController 
           id="agentic-query-input"
           ref={textareaRef}
           rows={2}
+          maxLength={280}
           value={controller.query}
           onChange={(e) => controller.setQuery(e.target.value)}
           onKeyDown={(e) => {
@@ -226,6 +227,9 @@ export const AgenticHeroControls: React.FC<{ controller: AgenticStageController 
           );
         })}
       </div>
+      <p className="mt-2.5 text-[11px] text-[#665D53]">
+        Ingen samtalehistorikk lagres · Ikke skriv inn sensitive personopplysninger.
+      </p>
     </div>
   );
 };

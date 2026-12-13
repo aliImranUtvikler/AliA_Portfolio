@@ -1150,12 +1150,30 @@ function buildDynamicSurface(query: string): {
   };
 }
 
+const PRESET_CHIP_ALIASES: Record<string, string> = {
+  'followup-roi': 'roi-pris',
+  'followup-gdpr': 'gdpr-byra',
+};
+
+export function hasPresetIntent(chipId: string): boolean {
+  const resolvedId = PRESET_CHIP_ALIASES[chipId] ?? chipId;
+  return (
+    resolvedId === 'mobler-lager' ||
+    resolvedId === 'mote-nettbutikk' ||
+    resolvedId === 'roi-pris' ||
+    resolvedId === 'gdpr-byra' ||
+    resolvedId === 'b2b-instruksjon' ||
+    resolvedId === 'workshop-team'
+  );
+}
+
 export function runInstantIntent(chipId: string): { surface: A2UiSurface; events: AgUiEvent[] } {
-  const preset = buildPresetSurface(chipId);
+  const resolvedId = PRESET_CHIP_ALIASES[chipId] ?? chipId;
+  const preset = buildPresetSurface(resolvedId);
   const surface =
     preset ??
     buildDynamicSurface(
-      STARTER_INTENT_CHIPS.find((chip) => chip.id === chipId)?.query ?? chipId
+      STARTER_INTENT_CHIPS.find((chip) => chip.id === resolvedId)?.query ?? chipId
     ).surface;
 
   const events = createTraceEvents(surface.query, 'load_instant_a2ui_surface', surface, Date.now(), 0);
