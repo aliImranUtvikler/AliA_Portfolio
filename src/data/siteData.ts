@@ -516,7 +516,7 @@ export const LAB_PROJECTS: LabProject[] = [
     oneLiner: 'KI-drevet ukesmeny og smart handleliste bygget på ukens faktiske dagligvaretilbud.',
     category: 'Webapp · KI',
     year: '2026',
-    liveUrl: 'https://aiali.no/matplanpluss',
+    liveUrl: 'https://aliimranutvikler.github.io/matplanpluss/',
   },
   {
     id: 'halloween',

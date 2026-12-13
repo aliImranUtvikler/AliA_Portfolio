@@ -26,7 +26,7 @@
 
 ## Lab & Live-demoer
 
-- **Vee — Matplan Pluss (`https://aiali.no/matplanpluss`):** KI-drevet ukesmeny og smart handleliste bygget på ukens faktiske dagligvaretilbud.
+- **Vee — Matplan Pluss (`https://aliimranutvikler.github.io/matplanpluss/`):** KI-drevet ukesmeny og smart handleliste bygget på ukens faktiske dagligvaretilbud.
 - **Halloween (`https://aiali.no/halloween`):** Interaktiv sesong- og lydopplevelse med 20+ lydeffekter rett i nettleseren.
 
 ## Ofte stilte spørsmål
