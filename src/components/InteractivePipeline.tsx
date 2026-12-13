@@ -49,105 +49,105 @@ export const InteractivePipeline: React.FC = () => {
   const current = VISUAL_FLOWS[activeIdx];
 
   return (
-    <section id="pipeline" className="scroll-mt-20 py-10 sm:py-14">
-      <SectionHeader
-        eyebrow="METODE"
-        title="Slik fungerer KI-pipelinen"
-        subtitle="Fra råmateriale til ferdig leveranse i tre faste steg."
-        action={
-          <div className="flex flex-wrap items-center gap-1.5">
-            {VISUAL_FLOWS.map((item, idx) => {
-              const isActive = idx === activeIdx;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => setActiveIdx(idx)}
-                  className={`rounded-full px-4 py-2 text-xs sm:text-sm min-h-[38px] transition-colors ${
-                    isActive
-                      ? 'bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9] font-semibold'
-                      : 'bg-[#F2EDE4] text-[#5C544B] hover:bg-[#EAE3D7] border border-transparent font-medium'
-                  }`}
-                >
-                  {item.tab}
-                </button>
-              );
-            })}
-          </div>
-        }
-      />
+    <section id="pipeline" className="scroll-mt-20 bg-[#FAF7F2] py-12 sm:py-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <SectionHeader
+          title="Slik jobber vi"
+          action={
+            <div className="flex flex-wrap items-center gap-1.5">
+              {VISUAL_FLOWS.map((item, idx) => {
+                const isActive = idx === activeIdx;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveIdx(idx)}
+                    className={`rounded-full px-4 py-2 text-xs sm:text-sm min-h-[38px] transition-colors ${
+                      isActive
+                        ? 'bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9] font-semibold'
+                        : 'bg-[#F2EDE4] text-[#5C544B] hover:bg-[#EAE3D7] border border-transparent font-medium'
+                    }`}
+                  >
+                    {item.tab}
+                  </button>
+                );
+              })}
+            </div>
+          }
+        />
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={current.id}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2 }}
-          className="divide-y divide-[#E6DFD3] border-y border-[#E6DFD3] sm:border-0 sm:divide-y-0 sm:grid sm:grid-cols-3 sm:gap-5"
-        >
-          {/* Steg 1: Input */}
-          <div className="py-5 bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#E6DFD3] sm:rounded-3xl sm:p-6 sm:shadow-soft-card flex flex-col justify-between">
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4E6E58]">
-                Steg 1 · Input
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2 }}
+            className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 -mx-4 px-4 pb-2 scrollbar-none sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible"
+          >
+            {/* Steg 1: Input */}
+            <div className="w-[80vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-5 sm:p-6 shadow-soft-card flex flex-col justify-between">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4E6E58]">
+                  Steg 1 · Input
+                </div>
+                <h3 className="font-serif text-xl font-medium text-[#26221E] mt-1.5">
+                  {current.inputTitle}
+                </h3>
+                <p className="text-sm text-[#5C544B] mt-2 leading-relaxed">
+                  {current.inputDesc}
+                </p>
               </div>
-              <h3 className="font-serif text-xl font-medium text-[#26221E] mt-1.5">
-                {current.inputTitle}
-              </h3>
-              <p className="text-sm text-[#5C544B] mt-2 leading-relaxed">
-                {current.inputDesc}
-              </p>
+              <div className="mt-4">
+                <span className="inline-flex items-center rounded-full bg-[#F2EDE4] text-[#665D53] px-3 py-1 text-xs font-medium">
+                  {current.inputSub}
+                </span>
+              </div>
             </div>
-            <div className="mt-4">
-              <span className="inline-flex items-center rounded-full bg-[#F2EDE4] text-[#665D53] px-3 py-1 text-xs font-medium">
-                {current.inputSub}
-              </span>
-            </div>
-          </div>
 
-          {/* Steg 2: AI Ali Motor */}
-          <div className="py-5 bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#C9DEC9] sm:rounded-3xl sm:p-6 sm:shadow-soft-card flex flex-col justify-between">
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4E6E58]">
-                Steg 2 · AI Ali Motor
+            {/* Steg 2: AI Ali Motor */}
+            <div className="w-[80vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none bg-[#FFFDF9] border border-[#C9DEC9] rounded-3xl p-5 sm:p-6 shadow-soft-card flex flex-col justify-between">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4E6E58]">
+                  Steg 2 · AI Ali Motor
+                </div>
+                <h3 className="font-serif text-xl font-medium text-[#26221E] mt-1.5">
+                  {current.engineTitle}
+                </h3>
+                <p className="text-sm text-[#5C544B] mt-2 leading-relaxed">
+                  {current.engineDesc}
+                </p>
               </div>
-              <h3 className="font-serif text-xl font-medium text-[#26221E] mt-1.5">
-                {current.engineTitle}
-              </h3>
-              <p className="text-sm text-[#5C544B] mt-2 leading-relaxed">
-                {current.engineDesc}
-              </p>
+              <div className="mt-4">
+                <span className="inline-flex items-center rounded-full bg-[#F2EDE4] text-[#665D53] px-3 py-1 text-xs font-medium">
+                  {current.engineSub}
+                </span>
+              </div>
             </div>
-            <div className="mt-4">
-              <span className="inline-flex items-center rounded-full bg-[#F2EDE4] text-[#665D53] px-3 py-1 text-xs font-medium">
-                {current.engineSub}
-              </span>
-            </div>
-          </div>
 
-          {/* Steg 3: Resultat */}
-          <div className="py-5 bg-transparent sm:bg-[#FFFDF9] sm:border sm:border-[#E6DFD3] sm:rounded-3xl sm:p-6 sm:shadow-soft-card flex flex-col justify-between">
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4E6E58]">
-                Steg 3 · Resultat
+            {/* Steg 3: Resultat */}
+            <div className="w-[80vw] max-w-[310px] shrink-0 snap-start sm:w-auto sm:max-w-none bg-[#FFFDF9] border border-[#E6DFD3] rounded-3xl p-5 sm:p-6 shadow-soft-card flex flex-col justify-between">
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4E6E58]">
+                  Steg 3 · Resultat
+                </div>
+                <h3 className="font-serif text-xl font-medium text-[#26221E] mt-1.5">
+                  {current.outputTitle}
+                </h3>
+                <p className="text-sm text-[#5C544B] mt-2 leading-relaxed">
+                  {current.outputDesc}
+                </p>
               </div>
-              <h3 className="font-serif text-xl font-medium text-[#26221E] mt-1.5">
-                {current.outputTitle}
-              </h3>
-              <p className="text-sm text-[#5C544B] mt-2 leading-relaxed">
-                {current.outputDesc}
-              </p>
+              <div className="mt-4">
+                <span className="inline-flex items-center rounded-full bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9] px-3 py-1 text-xs font-semibold tabular-nums">
+                  {current.saving}
+                </span>
+              </div>
             </div>
-            <div className="mt-4">
-              <span className="inline-flex items-center rounded-full bg-[#EBF1EC] text-[#36513F] border border-[#C9DEC9] px-3 py-1 text-xs font-semibold tabular-nums">
-                {current.saving}
-              </span>
-            </div>
-          </div>
-        </motion.div>
-      </AnimatePresence>
+          </motion.div>
+        </AnimatePresence>
+      </div>
     </section>
   );
 };

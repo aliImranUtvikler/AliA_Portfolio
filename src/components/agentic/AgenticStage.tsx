@@ -146,15 +146,16 @@ export const AgenticHeroControls: React.FC<{ controller: AgenticStageController 
   useEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
+    const minHeight = window.innerWidth < 640 ? 68 : 84;
     el.style.height = 'auto';
-    el.style.height = `${Math.max(84, Math.min(el.scrollHeight, 208))}px`;
+    el.style.height = `${Math.max(minHeight, Math.min(el.scrollHeight, 208))}px`;
   }, [controller.query]);
 
   return (
     <div>
       <form
         onSubmit={controller.handleFormSubmit}
-        className="bg-[#FFFDF9] border border-[#D4CBB9] focus-within:border-[#4E6E58] rounded-3xl p-4 sm:p-5 shadow-soft-card transition-colors"
+        className="bg-[#FFFDF9] border border-[#D4CBB9] focus-within:border-[#4E6E58] rounded-3xl p-3.5 sm:p-5 shadow-soft-card transition-colors"
       >
         <label htmlFor="agentic-query-input" className="sr-only">
           Hva selger dere, eller hva lurer du på?
@@ -162,7 +163,7 @@ export const AgenticHeroControls: React.FC<{ controller: AgenticStageController 
         <textarea
           id="agentic-query-input"
           ref={textareaRef}
-          rows={3}
+          rows={2}
           value={controller.query}
           onChange={(e) => controller.setQuery(e.target.value)}
           onKeyDown={(e) => {
@@ -173,8 +174,8 @@ export const AgenticHeroControls: React.FC<{ controller: AgenticStageController 
               }
             }
           }}
-          placeholder="Beskriv kort hva dere selger eller lurer på – f.eks. «Vi selger hudpleie på nett og har bare vanlige mobilbilder av produktene våre»"
-          className="w-full min-h-[84px] max-h-52 resize-none bg-transparent text-sm sm:text-[15px] text-[#26221E] placeholder:text-[#7D7368] leading-relaxed focus:outline-none"
+          placeholder="Hva selger dere? F.eks. «Vi selger hudpleie med mobilbilder»"
+          className="w-full min-h-[68px] sm:min-h-[84px] max-h-52 resize-none bg-transparent text-sm sm:text-[15px] text-[#26221E] placeholder:text-[#7D7368] leading-relaxed focus:outline-none"
         />
         <div className="mt-2.5 pt-2.5 border-t border-[#E6DFD3] flex items-center justify-between gap-3">
           {controller.query.trim().length > 0 ? (
