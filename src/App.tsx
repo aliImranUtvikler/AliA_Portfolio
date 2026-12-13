@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import {
   ArrowUpRight,
-  Play,
   Volume2,
   VolumeX,
   ArrowRight,
@@ -19,6 +18,7 @@ import { InteractivePipeline } from './components/InteractivePipeline';
 import { VlogSection } from './components/VlogSection';
 import { FaqSection } from './components/FaqSection';
 import { ProjectModal } from './components/ProjectModal';
+import { useAgenticStage, AgenticHeroControls, AgenticResponsePanel } from './components/agentic/AgenticStage';
 
 const MINIMAL_SERVICES = [
   {
@@ -59,6 +59,7 @@ const NAV_LINKS = [
 ];
 
 export function App() {
+  const agentic = useAgenticStage();
   const [selectedProject, setSelectedProject] = useState<ProjectCase | null>(null);
   const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState('Alle');
@@ -109,6 +110,20 @@ export function App() {
     setSelectedServiceInquiry(serviceTitle);
     const el = document.getElementById('kontakt');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const openProjectById = (projectId: string) => {
+    const found = PROJECTS.find((p) => p.id === projectId);
+    if (found) openProject(found);
+  };
+
+  const handlePilotFromStage = (serviceTitle: string, prefilledNote: string) => {
+    const matched =
+      MINIMAL_SERVICES.find((s) => s.title.toLowerCase() === serviceTitle.toLowerCase())?.title ??
+      MINIMAL_SERVICES[0].title;
+    setSelectedServiceInquiry(matched);
+    setInquiryNote(prefilledNote);
+    document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleCopyEmail = () => {
@@ -218,42 +233,26 @@ export function App() {
       <main className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* ======================== EDITORIAL HERO ======================== */}
         <section className="pt-8 sm:pt-14 pb-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#665D53] mb-3">
-                KI-KONSULENT & VISUELL SPESIALIST
-              </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 lg:items-stretch">
+            <div className="lg:col-span-6 flex flex-col justify-between">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[#4E6E58] mb-2">
+                  KI-KONSULENT & VISUELL SPESIALIST
+                </p>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-medium tracking-tight text-[#26221E] leading-[1.08]">
-                Praktisk KI som skalerer bedriften.
-              </h1>
+                <h1 className="font-sans tracking-[-0.015em] font-semibold text-xl sm:text-[1.375rem] text-[#26221E] max-w-lg leading-snug">
+                  Fra vanlige produktbilder til ferdig reklamefilm – og faste KI-arbeidsflyter for
+                  teamet ditt.
+                </h1>
+              </div>
 
-              <p className="mt-4 text-base sm:text-lg text-[#5C544B] max-w-lg leading-relaxed">
-                Fra vanlige produktbilder til ferdig reklamefilm – og faste KI-arbeidsflyter for
-                teamet ditt.
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href="#showcase"
-                  className="inline-flex items-center gap-2 bg-[#4E6E58] hover:bg-[#3F5B48] text-[#FFFDF9] rounded-full px-6 py-3.5 text-sm font-semibold min-h-[46px] transition-colors"
-                >
-                  <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Se prosjekter</span>
-                </a>
-
-                <a
-                  href="#lab"
-                  className="inline-flex items-center gap-2 bg-[#F2EDE4] hover:bg-[#EAE3D7] border border-[#E6DFD3] text-[#26221E] rounded-full px-5 py-3.5 text-sm font-medium min-h-[46px] transition-colors"
-                >
-                  <span>Lab & demoer</span>
-                  <ArrowRight className="w-4 h-4 text-[#4E6E58]" />
-                </a>
+              <div className="mt-5">
+                <AgenticHeroControls controller={agentic} />
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] sm:aspect-video rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E6DFD3] bg-[#F2EDE4] shadow-soft-card">
+            <div className="lg:col-span-6 flex">
+              <div className="relative w-full aspect-[16/10] sm:aspect-video lg:aspect-auto lg:h-full lg:min-h-[320px] rounded-2xl sm:rounded-3xl overflow-hidden border border-[#E6DFD3] bg-[#F2EDE4] shadow-soft-card">
                 <video
                   src="hero.mp4"
                   autoPlay
@@ -285,6 +284,12 @@ export function App() {
               </div>
             </div>
           </div>
+
+          <AgenticResponsePanel
+            controller={agentic}
+            onOpenProjectById={openProjectById}
+            onSelectPilot={handlePilotFromStage}
+          />
         </section>
 
         {/* ======================== KEY METRICS STRIP ======================== */}
